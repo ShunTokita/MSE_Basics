@@ -1,0 +1,90 @@
+# 用語集（全章共通）。sec は {章id: [節id, …]}。kind は A（本文で説明）・B（名前のみ）・C（前提知識）
+groups:
+  fail:
+    name: 破壊・疲労・クリープ
+    color: '#d2502a'
+  mech:
+    name: 機械的性質
+    color: '#2f6db5'
+  struct:
+    name: 結晶と組織
+    color: '#2b8a6e'
+terms:
+  fracture:
+    name: 破壊
+    en: fracture
+    kind: A
+    group: fail
+    def: >-
+      力を受けた材料が、2つ以上の部分に分かれること。き裂ができる段階と、き裂が広がる段階に分けて考える。
+      き裂のまわりで大きく変形しながら進む延性破壊と、ほとんど変形せずに進む脆性破壊がある。
+    sec: {ch08: ["8-1", "8-3", "8-4"]}
+    rel: [ductilefr, brittlefr, crack]
+  ductilefr:
+    name: 延性破壊
+    en: ductile fracture
+    kind: A
+    group: fail
+    def: >-
+      大きな塑性変形を伴う破壊。き裂は応力を上げないと進まず、壊れる前に伸びやくびれが見えるので、前兆に気づきやすい。
+    sec: {ch08: ["8-1", "8-3"]}
+    rel: [fracture, brittlefr]
+  brittlefr:
+    name: 脆性破壊
+    aliases: [脆性破壊, もろい破壊]
+    en: brittle fracture
+    kind: A
+    group: fail
+    def: >-
+      塑性変形をほとんど伴わない破壊。き裂は一度進み始めると、応力を上げなくても非常に速く進むため、突然壊れる。
+      ガラスやセラミックスで起こりやすく、金属でも低温では起こることがある。
+    sec: {ch08: ["8-1", "8-4", "8-6"]}
+    rel: [fracture, ductilefr, fractough]
+  crack:
+    name: き裂
+    en: crack
+    kind: A
+    group: fail
+    def: >-
+      材料の中や表面にできた割れ目。先端が鋭いほど、先端に応力が集中する。破壊は、き裂の発生と進展の2段階で起こる。
+    sec: {ch08: ["8-5a", "8-5b"]}
+    rel: [stressconc, fractough, fracture]
+  stressconc:
+    name: 応力集中
+    en: stress concentration
+    kind: A
+    group: fail
+    def: >-
+      き裂・切欠き・鋭い角などの先端で、局所的な応力が平均の応力よりずっと大きくなること。
+      き裂が長く、先端が鋭いほど大きくなる。脆い材料の強さが理論値より低い主な理由である。
+    sec: {ch08: ["8-5a"]}
+    rel: [crack, fractough]
+  fractough:
+    name: 破壊靱性
+    aliases: [破壊靱性]
+    en: fracture toughness
+    kind: A
+    group: fail
+    def: >-
+      き裂がある材料が、脆性破壊にどれだけ耐えられるかを表す値。記号 $K_c$、単位は MPa√m。
+      応力とき裂の長さから求めた値がこれに達すると、き裂が一気に進む。
+    sec: {ch08: ["8-5b", "8-6"]}
+    rel: [kic, crack, stressconc, brittlefr]
+  kic:
+    name: 平面ひずみ破壊靱性
+    en: plane strain fracture toughness
+    kind: A
+    group: fail
+    def: >-
+      十分に厚い試験片で測った破壊靱性。記号 $K_{\mathrm{Ic}}$。試験片の厚さによらない材料の値なので、材料を比べたり設計に使ったりするときはこの値を使う。
+    sec: {ch08: ["8-5b"]}
+    rel: [fractough]
+  yieldstr:
+    name: 降伏強さ
+    en: yield strength
+    kind: C
+    group: mech
+    def: >-
+      材料が塑性変形を始める応力。第6章で学ぶ。
+    sec: {ch06: []}
+    rel: [fractough]

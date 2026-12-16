@@ -1,0 +1,18 @@
+# サイト全体の設定。chapters の順に章の一覧を並べる。toc.yaml の無い章は「準備中」
+title: 材料工学基礎
+subtitle: 教科書（Callister）を読むための解説と用語集
+book: "W. D. Callister, Jr., D. G. Rethwisch, Materials Science and Engineering: An Introduction, 10th edition"
+chapters:
+  - {id: ch01, num: 1, title: はじめに, en: Introduction}
+  - {id: ch02, num: 2, title: 原子の構造と原子間結合, en: Atomic Structure and Interatomic Bonding}
+  - {id: ch03, num: 3, title: 結晶の構造, en: The Structure of Crystalline Solids}
+  - {id: ch04, num: 4, title: 固体中の欠陥, en: Imperfections in Solids}
+  - {id: ch05, num: 5, title: 拡散, en: Diffusion}
+  - {id: ch06, num: 6, title: 金属の機械的性質, en: Mechanical Properties of Metals}
+  - {id: ch07, num: 7, title: 転位と強化機構, en: Dislocations and Strengthening Mechanisms}
+  - {id: ch08, num: 8, title: 材料の破損（破壊・疲労・クリープ）, en: Failure}
+  - {id: ch09, num: 9, title: 状態図, en: Phase Diagrams}
+  - {id: ch10, num: 10, title: 相変態と組織, en: Phase Transformations}
+  - {id: ch11, num: 11, title: 金属合金の用途と加工, en: Applications and Processing of Metal Alloys}
+tools:
+  DM: {name: "転位の運動ツール", url: "https://shuntokita.github.io/Dislocation_move/"}
