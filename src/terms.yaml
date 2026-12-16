@@ -1,84 +1,460 @@
-# 用語集（全章共通）。sec は {章id: [節id, …]}。kind は A（本文で説明）・B（名前のみ）・C（前提知識）
+# 用語集（全章共通）。sec は {章id: [節id, …]}。kind は A（本文で説明）・B（本文では名前のみ）・C（前提知識）
+# 用語マップでは groups の最初のグループが中央に置かれる
 groups:
-  fail:
-    name: 破壊・疲労・クリープ
+  frac:
+    name: 破壊
     color: '#d2502a'
+  fat:
+    name: 疲労
+    color: '#2f6db5'
+  creep:
+    name: クリープ
+    color: '#b8860b'
   mech:
     name: 機械的性質
-    color: '#2f6db5'
+    color: '#8a5cb8'
   struct:
     name: 結晶と組織
     color: '#2b8a6e'
 terms:
+  # ---------------------------------------------------------------- 破壊
   fracture:
     name: 破壊
     en: fracture
     kind: A
-    group: fail
+    group: frac
     def: >-
-      力を受けた材料が、2つ以上の部分に分かれること。き裂ができる段階と、き裂が広がる段階に分けて考える。
-      き裂のまわりで大きく変形しながら進む延性破壊と、ほとんど変形せずに進む脆性破壊がある。
-    sec: {ch08: ["8-1", "8-3", "8-4"]}
-    rel: [ductilefr, brittlefr, crack]
+      力を受けた材料が2つ以上に分かれること。き裂ができる段階と、き裂が広がる段階に分けて考える。
+      塑性変形の大きさによって、延性破壊と脆性破壊に分けられる。
+    sec: {ch08: ["8-1"]}
+    rel: [ductilefr, brittlefr, crack, fatigue, creep]
   ductilefr:
     name: 延性破壊
     en: ductile fracture
     kind: A
-    group: fail
+    group: frac
     def: >-
-      大きな塑性変形を伴う破壊。き裂は応力を上げないと進まず、壊れる前に伸びやくびれが見えるので、前兆に気づきやすい。
+      大きな塑性変形を伴う破壊。き裂は応力を上げないと進まず（安定なき裂）、壊れる前に伸びやくびれが見えるので、前兆に気づきやすい。
+      破面にはディンプルが見られる。
     sec: {ch08: ["8-1", "8-3"]}
-    rel: [fracture, brittlefr]
+    rel: [fracture, brittlefr, cupcone, dimple]
   brittlefr:
     name: 脆性破壊
-    aliases: [脆性破壊, もろい破壊]
     en: brittle fracture
     kind: A
-    group: fail
+    group: frac
     def: >-
-      塑性変形をほとんど伴わない破壊。き裂は一度進み始めると、応力を上げなくても非常に速く進むため、突然壊れる。
-      ガラスやセラミックスで起こりやすく、金属でも低温では起こることがある。
+      塑性変形をほとんど伴わない破壊。き裂は一度進み始めると、応力を上げなくても非常に速く進む（不安定なき裂）ため、突然壊れる。
+      ガラスやセラミックスで起こりやすく、金属でも低温などでは起こる。
     sec: {ch08: ["8-1", "8-4", "8-6"]}
-    rel: [fracture, ductilefr, fractough]
+    rel: [fracture, ductilefr, cleavage, intergran, dbtt]
   crack:
     name: き裂
     en: crack
     kind: A
-    group: fail
+    group: frac
     def: >-
-      材料の中や表面にできた割れ目。先端が鋭いほど、先端に応力が集中する。破壊は、き裂の発生と進展の2段階で起こる。
-    sec: {ch08: ["8-5a", "8-5b"]}
+      材料の中や表面にできた割れ目。先端が鋭く長いほど、先端に応力が集中する。破壊は、き裂の発生と進展の2段階で起こる。
+    sec: {ch08: ["8-1", "8-5a", "8-5b", "8-9"]}
     rel: [stressconc, fractough, fracture]
+  cupcone:
+    name: カップアンドコーン破壊
+    en: cup-and-cone fracture
+    kind: A
+    group: frac
+    def: >-
+      延性のある金属の丸棒を引っ張ったときに見られる破壊。中央はくびれの内部にできた空洞がつながって平らに割れ、外周は約45°の面でせん断されるので、
+      破断面の片側がお椀、もう片側が円錐の形になる。
+    sec: {ch08: ["8-3"]}
+    rel: [ductilefr, microvoid, necking]
+  microvoid:
+    name: マイクロボイド
+    aliases: [マイクロボイド, 微小空洞]
+    en: microvoid
+    kind: A
+    group: frac
+    def: >-
+      延性破壊の途中で、くびれた部分の内部にできる小さな空洞。大きくなってつながると、き裂になる。
+    sec: {ch08: ["8-3"]}
+    rel: [cupcone, dimple]
+  dimple:
+    name: ディンプル
+    en: dimple
+    kind: A
+    group: frac
+    def: >-
+      延性破壊の破面に一面に見られる、丸いくぼみ。マイクロボイドが大きくなって破れた跡で、走査電子顕微鏡で観察できる。
+    sec: {ch08: ["8-3"]}
+    rel: [microvoid, fractography, ductilefr]
+  fractography:
+    name: フラクトグラフィ
+    en: fractography
+    kind: A
+    group: frac
+    def: >-
+      破面を観察して、壊れ方、力のかかり方、き裂の起点などを調べること。走査電子顕微鏡がよく使われる。事故の原因を調べるのに欠かせない。
+    sec: {ch08: ["8-3", "8-9"]}
+    rel: [dimple, beachmark, striation]
+  chevron:
+    name: シェブロン模様
+    en: chevron markings
+    kind: A
+    group: frac
+    def: >-
+      脆性破壊の破面に現れるV字が並んだ模様。V字の先をたどると、き裂の起点に行き着く。
+    sec: {ch08: ["8-4"]}
+    rel: [brittlefr]
+  cleavage:
+    name: へき開
+    en: cleavage
+    kind: A
+    group: frac
+    def: >-
+      特定の結晶面に沿って原子の結合が次々に切れ、結晶が割れること。粒内破壊はへき開によって起こる。
+    sec: {ch08: ["8-4"]}
+    rel: [transgran, brittlefr]
+  transgran:
+    name: 粒内破壊
+    en: transgranular fracture
+    kind: A
+    group: frac
+    def: >-
+      き裂が結晶粒の中を通って進む脆性破壊。結晶粒ごとにへき開面の向きが違うので、破面は細かな平面が集まった見た目になる。
+    sec: {ch08: ["8-4"]}
+    rel: [cleavage, intergran, grain]
+  intergran:
+    name: 粒界破壊
+    en: intergranular fracture
+    kind: A
+    group: frac
+    def: >-
+      き裂が粒界に沿って進む破壊。不純物が粒界に集まるなどして、粒界が弱くなっているときに起こる。破面に結晶粒の形が浮き出る。
+    sec: {ch08: ["8-4"]}
+    rel: [transgran, grainb, brittlefr]
   stressconc:
     name: 応力集中
     en: stress concentration
     kind: A
-    group: fail
+    group: frac
     def: >-
-      き裂・切欠き・鋭い角などの先端で、局所的な応力が平均の応力よりずっと大きくなること。
-      き裂が長く、先端が鋭いほど大きくなる。脆い材料の強さが理論値より低い主な理由である。
+      き裂・切欠き・鋭い角などの先端で、局所的な応力が平均の応力よりずっと大きくなること。き裂が長く、先端が鋭いほど大きい。
+      脆い材料の破壊強度が理論値よりずっと低い主な理由であり、疲労き裂の起点にもなる。
+    sec: {ch08: ["8-5a", "8-9", "8-10"]}
+    rel: [crack, scfactor, fractough, fatigue]
+  scfactor:
+    name: 応力集中係数
+    en: stress concentration factor
+    kind: A
+    group: frac
+    def: >-
+      き裂先端などの最大応力と、かけた応力の比。応力が何倍に大きくなるかを表す。
     sec: {ch08: ["8-5a"]}
-    rel: [crack, fractough]
+    rel: [stressconc]
   fractough:
     name: 破壊靱性
-    aliases: [破壊靱性]
     en: fracture toughness
     kind: A
-    group: fail
+    group: frac
     def: >-
       き裂がある材料が、脆性破壊にどれだけ耐えられるかを表す値。記号 $K_c$、単位は MPa√m。
-      応力とき裂の長さから求めた値がこれに達すると、き裂が一気に進む。
+      応力とき裂の長さから決まる量 $Y\sigma\sqrt{\pi a}$ がこの値に達すると、き裂が一気に進む。
     sec: {ch08: ["8-5b", "8-6"]}
     rel: [kic, crack, stressconc, brittlefr]
   kic:
     name: 平面ひずみ破壊靱性
     en: plane strain fracture toughness
     kind: A
-    group: fail
+    group: frac
     def: >-
-      十分に厚い試験片で測った破壊靱性。記号 $K_{\mathrm{Ic}}$。試験片の厚さによらない材料の値なので、材料を比べたり設計に使ったりするときはこの値を使う。
+      き裂に比べて十分に厚い試験片で測った破壊靱性。記号 $K_{\mathrm{Ic}}$。試験片の厚さによらない材料の値なので、材料を比べたり設計に使ったりするときはこの値を使う。
+      脆い材料では小さく、延性のある材料では大きい。
     sec: {ch08: ["8-5b"]}
     rel: [fractough]
+  impact:
+    name: 衝撃試験
+    aliases: [衝撃試験, シャルピー試験, アイゾット試験]
+    en: impact test (Charpy, Izod)
+    kind: A
+    group: frac
+    def: >-
+      切欠きを入れた試験片を振り子のハンマーで打って破断させ、破断に使われたエネルギー（吸収エネルギー）を測る試験。
+      シャルピー試験とアイゾット試験がある。低温・速い変形・切欠きという壊れやすい条件で材料を比べるのに使う。
+    sec: {ch08: ["8-6"]}
+    rel: [absenergy, dbtt]
+  absenergy:
+    name: 吸収エネルギー
+    en: impact energy
+    kind: A
+    group: frac
+    def: >-
+      衝撃試験で、試験片を破断させるのに使われたエネルギー。ハンマーを放した高さと、破断後に振り上がった高さの差から求める。
+      材料どうしを比べるための値で、そのまま設計には使えない。
+    sec: {ch08: ["8-6"]}
+    rel: [impact, dbtt]
+  dbtt:
+    name: 延性－脆性遷移
+    aliases: [延性－脆性遷移, 遷移温度]
+    en: ductile-to-brittle transition
+    kind: A
+    group: frac
+    def: >-
+      温度が下がると、吸収エネルギーが急に小さくなり、延性破壊から脆性破壊に変わる現象。変わり目の温度を遷移温度という。
+      低強度の鋼（BCC）で起こり、FCC金属では起こらない。結晶粒を細かくすると遷移温度が下がる。
+    sec: {ch08: ["8-6"]}
+    rel: [impact, absenergy, brittlefr, grainrefine]
+  # ---------------------------------------------------------------- 疲労
+  fatigue:
+    name: 疲労
+    en: fatigue
+    kind: A
+    group: fat
+    def: >-
+      変動する力を繰り返し受けて、静的な強さより低い応力で壊れること。金属の破損の約9割にかかわるとされる。
+      延性のある金属でも大きな塑性変形を伴わず、突然壊れる。
+    sec: {ch08: ["8-7", "8-8", "8-9", "8-10"]}
+    rel: [cyclicstress, sncurve, beachmark, fracture, creep]
+  cyclicstress:
+    name: 繰返し応力
+    aliases: [繰返し応力, 繰り返し応力]
+    en: cyclic stress
+    kind: A
+    group: fat
+    def: >-
+      時間とともに大きさが変わりながら繰り返しかかる応力。正と負に同じ大きさで振れる両振り、平均がゼロでない繰返し、不規則な変動がある。
+      平均応力、応力振幅、応力比で表す。
+    sec: {ch08: ["8-7"]}
+    rel: [meanstress, amplitude, ratio, fatigue]
+  meanstress:
+    name: 平均応力
+    en: mean stress
+    kind: A
+    group: fat
+    def: >-
+      繰返し応力の最大値と最小値の平均。$\sigma_m = (\sigma_{\max}+\sigma_{\min})/2$。応力振幅が同じでも、平均応力が大きいほど疲労寿命は短くなる。
+    sec: {ch08: ["8-7", "8-10"]}
+    rel: [cyclicstress, amplitude]
+  amplitude:
+    name: 応力振幅
+    en: stress amplitude
+    kind: A
+    group: fat
+    def: >-
+      繰返し応力の振れ幅の半分。$\sigma_a = (\sigma_{\max}-\sigma_{\min})/2$。S-N曲線の縦軸にはこの値（または最大応力）をとることが多い。
+    sec: {ch08: ["8-7", "8-8"]}
+    rel: [cyclicstress, meanstress, sncurve]
+  ratio:
+    name: 応力比
+    en: stress ratio
+    kind: A
+    group: fat
+    def: >-
+      繰返し応力の最小値と最大値の比。$R = \sigma_{\min}/\sigma_{\max}$。両振りでは $R = -1$ になる。
+    sec: {ch08: ["8-7"]}
+    rel: [cyclicstress]
+  rotbend:
+    name: 回転曲げ試験
+    en: rotating-bending test
+    kind: A
+    group: fat
+    def: >-
+      棒状の試験片を曲げたまま回転させる疲労試験。表面の各点が1回転ごとに引張と圧縮を交互に受ける（両振り）。
+    sec: {ch08: ["8-8"]}
+    rel: [sncurve, cyclicstress]
+  sncurve:
+    name: S-N曲線
+    en: S–N curve
+    kind: A
+    group: fat
+    def: >-
+      疲労試験で、応力 S と破断までの繰返し数 N の対数の関係を表したグラフ。疲労限度、疲労強度、疲労寿命を読み取るのに使う。
+      データのばらつきが大きく、ふつうは平均値の曲線である。
+    sec: {ch08: ["8-8", "8-10"]}
+    rel: [fatlimit, fatstrength, fatlife, rotbend]
+  fatlimit:
+    name: 疲労限度
+    en: fatigue limit
+    kind: A
+    group: fat
+    def: >-
+      これより低い応力なら、何回繰り返しても疲労破壊しない応力。S-N曲線が水平になるところで表される。
+      鉄鋼やチタン合金などに見られ、多くの鋼では引張強さの35〜60%である。
+    sec: {ch08: ["8-8"]}
+    rel: [sncurve, fatstrength]
+  fatstrength:
+    name: 疲労強度
+    en: fatigue strength
+    kind: A
+    group: fat
+    def: >-
+      決めた繰返し数（たとえば $10^7$ 回）で破断する応力。疲労限度がないアルミニウム合金や銅合金などの疲労特性を表すのに使う。
+    sec: {ch08: ["8-8"]}
+    rel: [sncurve, fatlimit, fatlife]
+  fatlife:
+    name: 疲労寿命
+    en: fatigue life
+    kind: A
+    group: fat
+    def: >-
+      ある応力で、破断するまでの繰返し数。記号 $N_f$。S-N曲線で、その応力から横にたどって曲線に当たったところの値である。
+    sec: {ch08: ["8-8"]}
+    rel: [sncurve, fatstrength]
+  lowcycle:
+    name: 低サイクル疲労
+    aliases: [低サイクル疲労, 高サイクル疲労]
+    en: low-cycle / high-cycle fatigue
+    kind: A
+    group: fat
+    def: >-
+      繰返しのたびに塑性ひずみも生じる大きな応力で、$10^4$〜$10^5$ 回より少ない回数で破断する疲労。
+      これに対し、弾性変形だけの低い応力で、より多くの回数で破断する疲労を高サイクル疲労という。
+    sec: {ch08: ["8-8"]}
+    rel: [sncurve, fatigue]
+  beachmark:
+    name: ビーチマーク
+    en: beachmarks
+    kind: A
+    group: fat
+    def: >-
+      疲労き裂がゆっくり進んだ部分の破面に見える、貝殻のような同心円状の筋。肉眼で見える。
+      機械の運転と停止の繰返しなどで、き裂の進み方が変わった跡である。
+    sec: {ch08: ["8-9"]}
+    rel: [striation, fractography, fatigue]
+  striation:
+    name: ストライエーション
+    en: striations
+    kind: A
+    group: fat
+    def: >-
+      疲労破面に見える、電子顕微鏡でないと見えない細かい縞。1本が、1回の繰返しでき裂が進んだ距離にあたる。
+    sec: {ch08: ["8-9"]}
+    rel: [beachmark, fractography]
+  shotpeen:
+    name: ショットピーニング
+    en: shot peening
+    kind: A
+    group: fat
+    def: >-
+      直径 0.1〜1 mm ほどの硬い小球を高速で表面に当て、表面の薄い層を塑性変形させて、圧縮の残留応力を入れる処理。疲労寿命が延びる。
+    sec: {ch08: ["8-10"]}
+    rel: [residual, casehard]
+  residual:
+    name: 残留応力
+    aliases: [残留応力, 圧縮の残留応力]
+    en: residual stress
+    kind: A
+    group: fat
+    def: >-
+      外から力をかけていないのに、材料の中に残っている応力。表面に圧縮の残留応力があると、外からの引張応力の一部が打ち消されるので、疲労き裂ができにくくなる。
+    sec: {ch08: ["8-10"]}
+    rel: [shotpeen, casehard]
+  casehard:
+    name: 表面硬化
+    aliases: [表面硬化, 浸炭, 窒化]
+    en: case hardening (carburizing, nitriding)
+    kind: A
+    group: fat
+    def: >-
+      鋼を炭素や窒素を含む高温の雰囲気にさらし、表面から拡散させて硬い層をつくる処理。炭素を使うものを浸炭、窒素を使うものを窒化という。
+      硬い層と圧縮の残留応力によって、疲労寿命が延びる。
+    sec: {ch08: ["8-10"]}
+    rel: [residual, shotpeen]
+  thermfat:
+    name: 熱疲労
+    en: thermal fatigue
+    kind: A
+    group: fat
+    def: >-
+      温度の上がり下がりで生じる熱応力が繰り返されて起こる疲労。部品が自由に伸び縮みできないときに熱応力が生じる。
+    sec: {ch08: ["8-10"]}
+    rel: [fatigue, corrfat]
+  corrfat:
+    name: 腐食疲労
+    en: corrosion fatigue
+    kind: A
+    group: fat
+    def: >-
+      繰返し応力と腐食が同時に働いて起こる疲労。腐食でできた小さなくぼみが応力集中源になり、き裂も速く進むので、寿命が短くなる。
+    sec: {ch08: ["8-10"]}
+    rel: [fatigue, thermfat, stressconc]
+  # ---------------------------------------------------------------- クリープ
+  creep:
+    name: クリープ
+    en: creep
+    kind: A
+    group: creep
+    def: >-
+      高温で一定の力を受け続けたとき、時間とともに進む永久変形。金属では、絶対温度で表した融点のおよそ0.4倍より高い温度で問題になる。
+    sec: {ch08: ["8-12", "8-13", "8-15"]}
+    rel: [creepcurve, sscr, rupture, fatigue, fracture]
+  creepcurve:
+    name: クリープ曲線
+    aliases: [クリープ曲線, 一次クリープ, 二次クリープ, 三次クリープ, 遷移クリープ, 定常クリープ, 加速クリープ]
+    en: creep curve (primary, secondary, tertiary creep)
+    kind: A
+    group: creep
+    def: >-
+      一定の荷重と温度でのひずみと時間の関係。変形の速さがしだいに遅くなる一次（遷移）クリープ、ほぼ一定の速さで進む二次（定常）クリープ、
+      加速して破断に至る三次（加速）クリープの3段階からなる。
+    sec: {ch08: ["8-12"]}
+    rel: [creep, sscr, rupture]
+  sscr:
+    name: 定常クリープ速度
+    en: steady-state creep rate
+    kind: A
+    group: creep
+    def: >-
+      二次（定常）クリープでの、ひずみが増える速さ。クリープ曲線の直線部分の傾き $\Delta\varepsilon/\Delta t$。
+      応力や温度が高いほど大きい。長期間使う部品の設計に使う。
+    sec: {ch08: ["8-12", "8-13"]}
+    rel: [creepcurve, rupture]
+  rupture:
+    name: 破断寿命
+    en: rupture lifetime
+    kind: A
+    group: creep
+    def: >-
+      クリープ試験で、荷重をかけてから破断するまでの時間。記号 $t_r$。応力や温度が高いほど短い。短い期間だけ使う部品の設計に使う。
+    sec: {ch08: ["8-12", "8-13"]}
+    rel: [creepcurve, sscr]
+  gbsliding:
+    name: 粒界すべり
+    en: grain boundary sliding
+    kind: A
+    group: creep
+    def: >-
+      高温で、隣り合う結晶粒どうしが粒界に沿ってずれること。結晶粒が細かいほど粒界が多く、クリープが速くなる原因になる。
+    sec: {ch08: ["8-13", "8-15"]}
+    rel: [creep, grainb]
+  superalloy:
+    name: 超合金
+    en: superalloys
+    kind: B
+    group: creep
+    def: >-
+      高温での強さとクリープへの強さに優れた合金。ジェットエンジンのタービン翼などに使われる。詳しくは第11章で学ぶ。
+    sec: {ch08: ["8-15"]}
+    rel: [creep, dirsolid]
+  dirsolid:
+    name: 一方向凝固
+    aliases: [一方向凝固, 柱状晶]
+    en: directional solidification
+    kind: A
+    group: creep
+    def: >-
+      溶けた金属を一方向から冷やして固めること。冷やす向きに細長く伸びた結晶粒（柱状晶）や、全体が1つの結晶（単結晶）の部品をつくれる。
+      力の向きを横切る粒界をなくすことで、クリープに強くなる。
+    sec: {ch08: ["8-15"]}
+    rel: [superalloy, gbsliding]
+  # ---------------------------------------------------------------- 前提知識（前の章で学ぶ）
+  plastic:
+    name: 塑性変形
+    en: plastic deformation
+    kind: C
+    group: mech
+    def: >-
+      力を取り除いても元に戻らない変形。金属では転位が動くことで起こる。第6章・第7章で学ぶ。
+    sec: {ch08: ["8-1", "8-3"]}
+    rel: [ductilefr, yieldstr]
   yieldstr:
     name: 降伏強さ
     en: yield strength
@@ -86,5 +462,51 @@ terms:
     group: mech
     def: >-
       材料が塑性変形を始める応力。第6章で学ぶ。
-    sec: {ch06: []}
-    rel: [fractough]
+    sec: {ch08: ["8-5a", "8-7"]}
+    rel: [plastic, tensilestr]
+  tensilestr:
+    name: 引張強さ
+    en: tensile strength
+    kind: C
+    group: mech
+    def: >-
+      引張試験で、材料が耐えられる最大の応力。第6章で学ぶ。
+    sec: {ch08: ["8-7", "8-8"]}
+    rel: [yieldstr, fatlimit]
+  necking:
+    name: くびれ
+    aliases: [くびれ, ネッキング]
+    en: necking
+    kind: C
+    group: mech
+    def: >-
+      引張試験の途中から、試験片の一部だけが細くなる現象。第6章で学ぶ。
+    sec: {ch08: ["8-3"]}
+    rel: [cupcone]
+  grain:
+    name: 結晶粒
+    en: grain
+    kind: C
+    group: struct
+    def: >-
+      多結晶体をつくる、1つ1つの小さな結晶。隣り合う結晶粒は結晶の向きが違い、その境目が粒界である。第4章で学ぶ。
+    sec: {ch08: ["8-4", "8-15"]}
+    rel: [grainb]
+  grainb:
+    name: 粒界
+    en: grain boundary
+    kind: C
+    group: struct
+    def: >-
+      隣り合う結晶粒の境目。原子の並びが乱れている。第4章で学ぶ。
+    sec: {ch08: ["8-4", "8-15"]}
+    rel: [grain, intergran, gbsliding]
+  grainrefine:
+    name: 結晶粒微細化
+    en: grain size reduction
+    kind: C
+    group: struct
+    def: >-
+      結晶粒を細かくして、粒界を増やすこと。室温では、粒界が転位の運動を妨げるので、強さと靱性がともに上がる。第7章で学ぶ。
+    sec: {ch08: ["8-6", "8-15"]}
+    rel: [grain, dbtt, gbsliding]
