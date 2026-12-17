@@ -89,7 +89,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}
   <div class="tb">
     <button id="mapBtn" aria-pressed="false"><span class="long">用語</span>マップ</button>
     <button id="thBtn" class="th" aria-pressed="false" aria-label="ダークモード" title="ライト／ダークの切り替え"><span class="ic" aria-hidden="true"></span><span class="tx">ダーク</span></button>
-    <button id="kwBtn" aria-pressed="false" title="キーワードの色を控えめにする"><span class="long">色を</span>控えめに</button>
+    <button id="fxBtn" aria-pressed="false" title="LABolic のキャラクターや光のエフェクトを消す"></button>
     <button id="aboutBtn" title="このサイトについて"><span class="long">このサイトについて</span><span class="sh1">?</span></button>
   </div>
 </header>
@@ -153,11 +153,15 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 </style>
 <div class="app">
 <nav id="toc" aria-label="目次">
+  <div class="tochead">
+  <div id="lab" aria-hidden="true"><div id="labStage"></div><p id="labLv"></p><p id="labUp">LEVEL UP!</p></div>
   <div class="search"><input id="q" type="search" placeholder="用語・本文を検索" autocomplete="off" aria-label="用語と本文を検索"></div>
+  </div>
   <div id="res" hidden></div>
   <div id="tree">
 <!--TOC-->
   </div>
+  <p id="rest" hidden><a href="https://shuntokita.github.io/LABolic_wiki/" target="_blank" rel="noopener">☕ ちょっと一息：Welcome to LABolic! の攻略ノート ↗</a></p>
   <div class="prog" aria-label="学習の進み具合"><div><b>本文</b><span class="bar"><i id="pS"></i><i class="r" id="pS2"></i></span><span class="v nm" id="vS"></span></div><div><b>用語</b><span class="bar"><i id="pT"></i><i class="r" id="pT2"></i></span><span class="v nm" id="vT"></span></div><p class="lg"><i></i>学習終了<i class="r"></i>読了</p></div>
 </nav>
 
@@ -196,8 +200,40 @@ a.k:hover{background:var(--kwbg);text-decoration-color:var(--kw)}
 a.k.read{color:var(--kwrd);text-decoration-color:var(--kwrd)}
 a.k.done{color:var(--kwok);text-decoration-color:var(--kwok)}
 a.k.on{background:var(--on);color:var(--ink);text-decoration-color:var(--ink)}
-body.quiet a.k{color:inherit;text-decoration-style:dotted;text-decoration-color:var(--mute)}
-body.quiet a.k.on{background:var(--on)}
+/* LABolic の場面（目次の上）。ドット絵は1ドット＝2px */
+/* 目次の上部（場面と検索窓）は、目次をスクロールしても上に残す */
+.tochead{position:sticky;top:-14px;z-index:3;flex:none;margin:-14px -12px 6px;padding:0 12px 8px;background:var(--pane)}
+#lab{position:relative;flex:none;height:106px;margin:0 -12px 10px;overflow:hidden;background:#2b2833;border-bottom:1px solid var(--line);image-rendering:pixelated}
+#labStage{position:absolute;left:0;top:0;bottom:0;background-size:64px 64px}
+#labStage .wall{position:absolute;left:0;right:0;top:0;height:52px;background-repeat:repeat-x;background-position:left bottom;background-size:128px 64px;image-rendering:pixelated}
+#labStage .dev{position:absolute;bottom:40px;background-repeat:no-repeat;background-position:0 0;image-rendering:pixelated}
+#labStage .dev.run{animation:labrun 1.2s steps(var(--f),jump-none) infinite}
+@keyframes labrun{to{background-position-x:100%}}
+#labStage .ben{position:absolute;left:0;bottom:6px;width:32px;height:48px;background-size:96px 96px;background-position:0 0;image-rendering:pixelated}
+#labStage .ben[data-face=side]{background-position-x:50%}
+#labStage .ben[data-face=back]{background-position-x:100%}
+#labStage .ben.walking{animation:labstep .34s steps(2,jump-none) infinite}
+#labStage .ben.jump{animation:labjump .8s ease-out}
+#labStage .ben.walking.jump{animation:labstep .34s steps(2,jump-none) infinite,labjump .8s ease-out}
+@keyframes labstep{to{background-position-y:100%}}
+@keyframes labjump{20%{translate:0 -16px}42%{translate:0 0}62%{translate:0 -7px}80%{translate:0 0}}
+#labStage.chat{display:flex;justify-content:center;align-items:flex-end;gap:16px;padding-bottom:4px;width:100%}
+#labStage.chat .actor{position:relative;width:40px;height:60px}
+#labStage.chat canvas{width:40px;height:60px;image-rendering:pixelated}
+#labStage.chat .actor.talk{animation:labtalk .32s ease-out}
+@keyframes labtalk{40%{translate:0 -5px}}
+#labLv{position:absolute;left:6px;top:5px;z-index:2;margin:0;padding:1px 7px;border-radius:4px;background:#000a;color:#fff;font-size:11px;font-weight:700;letter-spacing:.03em}
+#labUp{position:absolute;left:0;right:0;top:34px;z-index:3;margin:0;text-align:center;font-size:19px;font-weight:900;letter-spacing:.06em;color:#ffe066;text-shadow:0 2px 0 #7a4a00,0 0 8px #ffbf00;opacity:0;pointer-events:none}
+#labUp.go{animation:labup 1.8s ease-out}
+@keyframes labup{0%{opacity:0;transform:translateY(8px) scale(.7)}15%{opacity:1;transform:none scale(1.15)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+#rest{margin:14px 4px 4px;font-size:13px}
+#rest a{display:block;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;color:var(--ink);text-decoration:none}
+#rest a:hover{background:var(--kwbg)}
+body.nofx #lab,body.nofx #rest{display:none}
+/* 光球（読了・学習終了のとき、進行度へ飛ぶ） */
+.orbfx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+.orbhit{animation:orbhit .8s ease-out}
+@keyframes orbhit{0%{box-shadow:0 0 0 0 var(--hit)}35%{box-shadow:0 0 14px 5px var(--hit)}100%{box-shadow:0 0 0 0 transparent}}
 a.cite{font-size:12px;padding:1px 6px;margin:0 2px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--mute);white-space:nowrap;vertical-align:1px}
 a.cite::after{content:" ↗"}
 a.cite:hover{border-color:var(--kw);color:var(--kw)}
@@ -244,6 +280,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:6px}
       <li>このサイトは講義担当者が作成した学習支援資料で、教科書の出版社・著者とは関係ありません。</li>
       <li>説明文は生成AIで作成し、担当教員が確認しています。誤りに気づいたら、講義で知らせてください。</li>
       <li>読了・学習終了の記録は、お使いのブラウザの中だけに保存されます。ほかの人や担当教員には送られません。</li>
+      <li>キャラクターと装置のドット絵は、担当教員がAIを使って自作・公開しているブラウザゲーム Welcome to LABolic! のものです。</li>
     </ul>
     <p><a class="btn" href="#" id="aboutBack">本文に戻る</a></p>
   </article>
@@ -466,9 +503,14 @@ q.addEventListener('keydown',e=>{
 });
 
 /* keyword colour */
-function setQuiet(on){body.classList.toggle('quiet',on);$('#kwBtn').setAttribute('aria-pressed',String(on));try{localStorage.setItem('mse-kwQuiet',on?'1':'0')}catch(_){}}
-try{setQuiet(localStorage.getItem('mse-kwQuiet')==='1')}catch(_){}
-$('#kwBtn').addEventListener('click',()=>setQuiet(!body.classList.contains('quiet')));
+/* エフェクト（LABolic の場面・光球・ちょっと一息）の有無。保存がなければ、OS の「視差効果を減らす」に従う */
+let FXON=true;
+function setFx(on){FXON=on;body.classList.toggle('nofx',!on);$('#fxBtn').setAttribute('aria-pressed',String(!on));
+  $('#fxBtn').innerHTML=on?'<span class="long">エフェクトを消す</span><span class="sh1">演出オフ</span>':'<span class="long">エフェクトを表示</span><span class="sh1">演出オン</span>';$('#fxBtn').title=on?'LABolic のキャラクターや光のエフェクトを消す':'LABolic のエフェクトを表示する';
+  try{localStorage.setItem('mse-fx',on?'1':'0')}catch(_){}
+  if(LABS){labUpdate();labKick();chatKick()}}
+{let v=null;try{v=localStorage.getItem('mse-fx')}catch(_){};setFx(v?v==='1':!matchMedia('(prefers-reduced-motion: reduce)').matches)}
+$('#fxBtn').addEventListener('click',()=>setFx(!FXON));
 
 /* menu (narrow screens) */
 const fab=$('#tocFab');
@@ -592,6 +634,7 @@ svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const r=
     $$(`#svg path.e[data-a="${drag.id}"],#svg path.e[data-b="${drag.id}"]`).forEach(l=>{const a=nodes.find(n=>n.id===l.dataset.a),b=nodes.find(n=>n.id===l.dataset.b);l.setAttribute('d',epath(a,b))})}});
 function pend(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
   if(drag&&!moved)go('t-'+drag.id);else if(drag&&moved){const v={...view};draw();view=v;applyView()}
+  else if(pan&&!moved&&e.type==='pointerup'&&!ptrs.size&&cur){stack=[];empty();try{history.replaceState(null,'',location.pathname+location.search+'#map')}catch(_){}}   // 何もないところをタップしたら選択を外す
   drag=null;pan=null;svg.classList.remove('panning')}
 svg.addEventListener('pointerup',pend);svg.addEventListener('pointercancel',pend);
 svg.addEventListener('pointerover',e=>{const g=e.target.closest('g.n');const id=g?g.dataset.id:null;if(id!==hov&&!drag){hov=id;mapMark()}});
@@ -602,7 +645,8 @@ svg.addEventListener('keydown',e=>{const g=e.target.closest('g.n');if(g&&(e.key=
 const mqDark=matchMedia('(prefers-color-scheme: dark)');
 function applyTheme(t){const r=document.documentElement;if(t)r.dataset.theme=t;else delete r.dataset.theme;
   const dark=t?t==='dark':mqDark.matches;r.classList.toggle('isdark',dark);
-  const b=$('#thBtn');b.setAttribute('aria-pressed',String(dark));b.querySelector('.tx').textContent=dark?'ライト':'ダーク';b.setAttribute('aria-label',dark?'ライトモードにする':'ダークモードにする')}
+  const b=$('#thBtn');b.setAttribute('aria-pressed',String(dark));b.querySelector('.tx').textContent=dark?'ライト':'ダーク';b.setAttribute('aria-label',dark?'ライトモードにする':'ダークモードにする');
+  if(typeof labWall==='function')labWall()}
 let theme=null;try{theme=localStorage.getItem('mse-theme')}catch(_){}
 applyTheme(theme);
 mqDark.addEventListener('change',()=>{if(!theme)applyTheme(null)});
@@ -632,10 +676,11 @@ function paintL(){
   $('#pS').style.width=pc(ds,ns);$('#pS2').style.width=pc(rs,ns);$('#pT').style.width=pc(dt,nt);$('#pT2').style.width=pc(rt,nt);
   $('#vS').innerHTML=numHTML(ds,rs,ns);$('#vT').innerHTML=numHTML(dt,rt,nt);
   $('#vS').title=`本文：学習終了 ${ds}、読了 ${rs}、全 ${ns}`;$('#vT').title=`用語：学習終了 ${dt}、読了 ${rt}、全 ${nt}`;
+  labUpdate();
 }
 let hold=null;
 function holdStart(b){holdEnd();b.classList.remove('hint');b.classList.add('pressing');
-  hold={b,done:false,tm:setTimeout(()=>{const k=b.dataset.k,id=b.dataset.id,n=(ST(k,id)+1)%3;n?L[k].set(id,n):L[k].delete(id);saveL();hold.done=true;b.classList.remove('pressing');paintL();if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){}},700)}}
+  hold={b,done:false,tm:setTimeout(()=>{const k=b.dataset.k,id=b.dataset.id,n=(ST(k,id)+1)%3;n?L[k].set(id,n):L[k].delete(id);saveL();hold.done=true;b.classList.remove('pressing');if(n)ORB.fire(b,k,n);if(LABS)LABS.user=true;paintL();if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){}},700)}}
 function holdEnd(){if(!hold)return;clearTimeout(hold.tm);const {b,done}=hold;b.classList.remove('pressing');
   if(!done){b.classList.add('hint');clearTimeout(b._h);b._h=setTimeout(()=>b.classList.remove('hint'),1600)}hold=null}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.hold');if(b&&e.button===0){e.preventDefault();holdStart(b)}});
@@ -686,6 +731,233 @@ lecMenu.addEventListener('keydown',e=>{const bs=[...lecMenu.querySelectorAll('bu
   if(e.key==='ArrowDown'){e.preventDefault();bs[(i+1)%bs.length].focus()}else if(e.key==='ArrowUp'){e.preventDefault();bs[(i-1+bs.length)%bs.length].focus()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lecMenu.hidden){openMenu(false);lecBtn.focus()}});
 $('#lecOnly').addEventListener('click',()=>{const b=$('#lecOnly');b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));mapMark()});
+/* ================================================================
+   LABolic の演出（ドット絵は Welcome to LABolic! のもの）
+   - 目次の上の場面：章の進行度で Lv1〜4。Ben がそのレベルの装置（合成・加工・分析）を順に操作する。
+     100% で Smith・Grace・Ben の談笑（会話イベントの待機アニメーションを転用）
+   - 光球：読了・学習終了にしたとき、ボタンから進行度（スマホでは目次ボタン）へ飛ぶ
+   エフェクトを消すと、どちらも止まる（FXON）
+   ================================================================ */
+/*PIX*/
+const DEVS={1:['casting','furnace','om'],2:['arc','rolling','sem'],3:['laser','magnet','tem'],4:['phase','agt','qaa']};
+const DEVSZ={casting:[16,16,8],furnace:[16,16,8],om:[16,16,8],arc:[32,16,8],rolling:[32,16,10],sem:[32,16,8],
+  laser:[32,32,8],magnet:[32,32,8],tem:[32,32,8],phase:[48,32,8],agt:[48,32,8],qaa:[48,32,8]};
+const DOT=2;                                       // 1ドット＝2px
+const labRand=([a,b])=>a+Math.random()*(b-a);
+// 章の進行度：本文の節と用語を合わせ、学習終了を1、読了を0.5として数える
+function chProg(c){
+  const secs=$$(`#doc .lec[data-l="${c}"] section.sec:not(.stub)`).map(s=>s.id),tl=Object.keys(T).filter(id=>T[id].lecs.includes(c));
+  const n=secs.length+tl.length;if(!n)return 0;
+  let s=0;secs.forEach(id=>s+=ST('s',id));tl.forEach(id=>s+=ST('t',id));return s/(2*n);
+}
+const lvOf=p=>p>=1?5:p>=.75?4:p>=.5?3:p>=.25?2:1;   // 5 はコンプリート
+
+var LABS=null;
+function labUpdate(){
+  if(!LABS)return;
+  const p=chProg(LEC),lv=lvOf(p),prev=LABS.lv[LEC],user=LABS.user;
+  LABS.lv[LEC]=lv;LABS.user=false;
+  $('#labLv').textContent=lv===5?`第${+LEC.slice(2)}章　コンプリート！`:`第${+LEC.slice(2)}章　Lv.${lv}　${Math.floor(p*100)}%`;
+  $('#rest').hidden=lv!==5;
+  if(LABS.shown!==LEC+':'+lv){LABS.shown=LEC+':'+lv;labBuild(lv)}
+  if(user&&prev&&lv>prev)setTimeout(labLevelUp,750);   // 光球が届いてから
+}
+function labBuild(lv){
+  const st=LABS.stage;st.innerHTML='';LABS.lvl=lv;LABS.ben=null;
+  st.style.backgroundImage=`url(${PIX['floor/lv'+Math.min(lv,4)]})`;
+  st.classList.toggle('chat',lv===5);st.style.transform='';
+  const wall=document.createElement('div');wall.className='wall';st.appendChild(wall);LABS.wall=wall;labWall();
+  if(lv===5){chatBuild();return}
+  st.style.width=LABS.W+'px';
+  LABS.devs=DEVS[lv].map((id,i)=>{
+    const [w,h,f]=DEVSZ[id],el=document.createElement('div'),cx=LABS.x0+i*LABS.gap;
+    el.className='dev';el.style.setProperty('--f',f);
+    Object.assign(el.style,{width:w*DOT+'px',height:h*DOT+'px',left:(cx-w*DOT/2)+'px',backgroundImage:`url(${PIX['anim/'+id]})`,backgroundSize:`${w*DOT*f}px ${h*DOT}px`});
+    st.appendChild(el);return {el,cx};
+  });
+  const b=document.createElement('div');b.className='ben';b.dataset.face='side';b.style.backgroundImage=`url(${PIX['char/ben']})`;
+  st.appendChild(b);LABS.ben=b;
+  if(LABS.bx==null)LABS.bx=-40;
+  LABS.next=LABS.devs.findIndex(d=>d.cx-16>=LABS.bx);if(LABS.next<0)LABS.next=LABS.devs.length;
+  LABS.mode='walk';labPlace();labKick();
+}
+// 壁の窓：ライトモードは昼、ダークモードは夜
+function labWall(){
+  if(!LABS||!LABS.wall)return;
+  const night=document.documentElement.classList.contains('isdark');
+  LABS.wall.style.backgroundImage=`url(${PIX['wall/top_lv'+Math.min(LABS.lvl,4)+'_'+(night?'night':'day')]})`;
+}
+function labPlace(){
+  const vw=LABS.root.clientWidth;
+  LABS.ben.style.transform=`translateX(${Math.round(LABS.bx/DOT)*DOT}px)`;
+  const off=vw>=LABS.W?(vw-LABS.W)/2:-Math.max(0,Math.min(LABS.W-vw,LABS.bx+16-vw/2));
+  LABS.stage.style.transform=`translateX(${Math.round(off)}px)`;
+}
+function labKick(){if(LABS&&!LABS.raf&&LABS.vis&&FXON&&LABS.lvl!==5){LABS.t=0;LABS.raf=requestAnimationFrame(labTick)}}
+function labTick(now){
+  LABS.raf=0;if(!LABS.vis||!FXON||LABS.lvl===5||!LABS.ben)return;
+  const dt=LABS.t?Math.min(.05,(now-LABS.t)/1000):0;LABS.t=now;
+  const b=LABS.ben;
+  if(LABS.mode==='walk'){
+    LABS.bx+=44*dt;b.dataset.face='side';b.classList.add('walking');
+    const d=LABS.devs[LABS.next];
+    if(d&&LABS.bx>=d.cx-16){LABS.bx=d.cx-16;LABS.mode='work';LABS.until=now+2800;b.dataset.face='back';b.classList.remove('walking');d.el.classList.add('run')}
+    if(LABS.bx>LABS.W+10){LABS.bx=-40;LABS.next=0}
+  }else if(now>=LABS.until){LABS.devs[LABS.next].el.classList.remove('run');LABS.next++;LABS.mode='walk'}
+  labPlace();
+  LABS.raf=requestAnimationFrame(labTick);
+}
+function labLevelUp(){
+  if(!FXON)return;
+  const u=$('#labUp');u.textContent=LABS.lvl===5?'COMPLETE!':'LEVEL UP!';u.classList.remove('go');void u.offsetWidth;u.classList.add('go');
+  const b=LABS.ben;if(b){b.classList.remove('jump');void b.offsetWidth;b.classList.add('jump')}
+}
+
+/* --- 100%：談笑。LABolic の会話イベントの待機アニメーション（Smith のレンズの反射、
+       Ben の眼鏡直し、Grace の目を細めて頬を染める）をそのまま移植 --- */
+const CS=4,COX=2,COY=6,CCW=(16+2*COX)*CS,CCH=(24+COY)*CS;
+const cR=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round((x+COX)*CS),Math.round((y+COY)*CS),Math.round(w*CS),Math.round(h*CS))};
+const cClear=(c,x,y,w,h)=>c.clearRect((x+COX)*CS,(y+COY)*CS,w*CS,h*CS);
+function cStar(c,cx,cy,L){
+  cR(c,cx,cy-L*.25,.25,(2*L+1)*.25,'#ffffff');cR(c,cx-L*.25,cy,(2*L+1)*.25,.25,'#ffffff');
+  if(L>=3)for(const [dx,dy] of [[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]])cR(c,cx+dx,cy+dy,.25,.25,'#ffffff');
+}
+function cGlare(c,rects,p,{hold=true,starAt=null}={}){
+  const st=Math.floor(p*16);
+  if(st<=7){
+    for(const [x0,y0,w,h] of rects){
+      const ni=Math.round(w*4),nj=Math.round(h*4),dMax=ni+nj-2,pos=-2+st*(dMax+5)/7;
+      for(let j=0;j<nj;j++)for(let i=0;i<ni;i++){const d=i+j;
+        if(d<=pos&&d>pos-3)cR(c,x0+i*.25,y0+j*.25,.25,.25,'#ffffff');else if(hold&&d<=pos-3)cR(c,x0+i*.25,y0+j*.25,.25,.25,'#dfeaf6')}
+    }
+    return;
+  }
+  if(hold){c.globalAlpha=st>=14?.35:st>=12?.7:1;for(const [x0,y0,w,h] of rects)cR(c,x0,y0,w,h,'#e9f1fa');c.globalAlpha=1}
+  if(starAt&&st>=8&&st<=11)cStar(c,starAt[0],starAt[1],st===9||st===10?3:2);
+}
+const SMITH_LENSES=[[4.75,5.75,1.5,1.25],[9.75,5.75,1.5,1.25]];
+function benArm(c,a,pose){
+  const J=a.px(12,12),K=a.px(13,12),D=a.px(12,15),A=a.px(12,11),p1=(x,y,col)=>cR(c,x,y,1,1,col);
+  cClear(c,12,11,2,7);
+  if(pose==='half'){for(const y of [10,11]){p1(12,y,J);p1(13,y,K)}for(const y of [8,9]){p1(12,y,D);p1(13,y,D)}p1(12,7,A);p1(13,7,A)}
+  else{for(const y of [8,9,10,11]){p1(12,y,J);p1(13,y,K)}p1(11,8,A);for(const y of [6,7]){p1(11,y,D);p1(12,y,D);p1(13,y,A)}p1(11,5,A);p1(12,5,A)}
+}
+function glassesOf(a){const out=[];for(let y=5;y<=7;y++)for(let x=4;x<=11;x++){const col=a.px(x,y);if(col===a.px(5,5)||col===a.px(5,6))out.push([x,y,col])}return out}
+const CHAT_IDLE={
+  grace:{every:[3000,5200],dur:1900,steps:10,draw(c,a,p){
+    const skin=a.px(7,6),edge=p<.1||p>.9;c.globalAlpha=edge?.5:1;
+    cR(c,4.75,7.0,.75,.5,'rgba(255,110,110,.5)');cR(c,10.5,7.0,.75,.5,'rgba(255,110,110,.5)');c.globalAlpha=1;
+    if(edge)return;for(const x of [6,9]){cR(c,x,6,1,.25,skin);cR(c,x,6.75,1,.25,skin)}}},
+  smith:{every:[3400,6200],dur:1000,steps:16,draw(c,a,p){cGlare(c,SMITH_LENSES,p,{starAt:[11.75,5.0]})}},
+  ben:{every:[3400,6200],dur:2200,steps:11,draw(c,a,p){
+    const st=Math.floor(p*11),slip=st===0?.25:st<=3?.5:0;
+    if(slip){a.glasses=a.glasses||glassesOf(a);for(const [x,y] of a.glasses)cR(c,x,y,1,1,x===11?a.px(11,5):a.px(7,5));for(const [x,y,col] of a.glasses)cR(c,x,y+slip,1,1,col)}
+    if(st===3||st===10)benArm(c,a,'half');else if(st>=4)benArm(c,a,'up')}},
+};
+function chatBuild(){
+  const st=LABS.stage;st.style.width='';
+  LABS.actors=['grace','smith','ben'].map(id=>{
+    const w=document.createElement('div');w.className='actor';
+    const cv=document.createElement('canvas');cv.width=CCW;cv.height=CCH;w.appendChild(cv);st.appendChild(w);
+    const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
+    const a={id,w,ctx,img:null,d:null,nextAt:performance.now()+labRand([400,1600]),play:null,key:null};
+    a.px=(x,y)=>{if(!a.d)return 'rgba(0,0,0,0)';const i=(y*16+x)*4;return `rgb(${a.d[i]},${a.d[i+1]},${a.d[i+2]})`};
+    const im=new Image();
+    im.onload=()=>{const c=document.createElement('canvas');c.width=16;c.height=24;const x=c.getContext('2d');x.drawImage(im,0,0,16,24,0,0,16,24);
+      try{a.d=x.getImageData(0,0,16,24).data}catch(_){}a.img=c;a.key=null;chatDraw(a,null,0)};
+    im.src=PIX['char/'+id];
+    return a;
+  });
+  LABS.talkAt=performance.now()+1200;LABS.talker=0;chatKick();
+}
+function chatDraw(a,fx,ip){
+  a.ctx.clearRect(0,0,CCW,CCH);if(!a.img)return;
+  a.ctx.drawImage(a.img,0,0,16,24,COX*CS,COY*CS,16*CS,24*CS);
+  if(a.id==='smith')for(const [x,y,w,h] of SMITH_LENSES)cR(a.ctx,x,y,w,h,a.px(5,6));
+  if(fx)fx.draw(a.ctx,a,ip);
+}
+function chatKick(){if(LABS&&!LABS.craf&&LABS.vis&&FXON&&LABS.lvl===5)LABS.craf=requestAnimationFrame(chatTick)}
+function chatTick(now){
+  LABS.craf=0;if(!LABS.vis||!FXON||LABS.lvl!==5)return;
+  for(const a of LABS.actors){
+    const fx=CHAT_IDLE[a.id];let key='',ip=null;
+    if(!a.play&&now>=a.nextAt)a.play=now;
+    if(a.play){const p=(now-a.play)/fx.dur;
+      if(p>=1){a.play=null;a.nextAt=now+labRand(fx.every)}
+      else{const s=Math.min(fx.steps-1,Math.floor(p*fx.steps));ip=(s+.5)/fx.steps;key='i'+s}}
+    if(key!==a.key&&a.img){a.key=key;chatDraw(a,ip!==null?fx:null,ip)}
+  }
+  if(now>=LABS.talkAt){                              // 話している人が小さく跳ねる
+    const a=LABS.actors[LABS.talker%3];LABS.talker+=Math.random()<.3?2:1;
+    a.w.classList.remove('talk');void a.w.offsetWidth;a.w.classList.add('talk');LABS.talkAt=now+labRand([1300,2600]);
+  }
+  LABS.craf=requestAnimationFrame(chatTick);
+}
+
+/* --- 光球。Welcome to LABolic! の Discovery の光球（DisFx）を簡略化して移植 --- */
+const ORB=(()=>{
+  let cv=null,cx=null,dpr=1,raf=0;const orbs=[],bits=[],rings=[];
+  const PAL={1:{r:11,core:'255,214,90',mid:'255,170,40',edge:'255,140,0',trail:'255,200,80',spark:'255,236,160'},
+             2:{r:11,core:'140,240,185',mid:'40,200,125',edge:'20,160,95',trail:'90,225,150',spark:'200,255,220'}};
+  const rnd=(a,b)=>a+Math.random()*(b-a),center=r=>({x:r.left+r.width/2,y:r.top+r.height/2}),easeIn=t=>t*t*(2.2-1.2*t);
+  function fit(){
+    if(!cv){cv=document.createElement('canvas');cv.className='orbfx';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);cx=cv.getContext('2d')}
+    const d=Math.min(2,devicePixelRatio||1),w=Math.round(innerWidth*d),h=Math.round(innerHeight*d);
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}dpr=d;
+  }
+  // 行き先：スマホで目次が閉じていれば目次ボタン（カードを開いていてボタンが隠れていれば、その位置）、それ以外は進行度のバー
+  function target(k){
+    if(mq.matches&&!body.classList.contains('tocopen')){
+      const f=$('#tocFab'),r=f.getBoundingClientRect();
+      return r.width?{el:f,pt:center(r)}:{el:null,pt:{x:innerWidth-42,y:innerHeight-44}};
+    }
+    const bar=$(k==='s'?'#pS':'#pT').parentElement;return {el:bar,pt:center(bar.getBoundingClientRect())};
+  }
+  function fire(from,k,n){
+    if(!FXON)return;fit();
+    orbs.push({from:center(from.getBoundingClientRect()),k,pal:PAL[n],t0:performance.now(),
+      dur:620+Math.min(260,Math.hypot(innerWidth,innerHeight)*.12),bend:(Math.random()<.5?-1:1)*.25,trail:[]});
+    kick();
+  }
+  function arrive(o,to,el){
+    const now=performance.now();
+    for(let i=0;i<18;i++){const a=rnd(0,Math.PI*2),v=rnd(1.5,4);
+      bits.push({x:to.x,y:to.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.6,g:.06,life:rnd(380,650),t0:now,size:rnd(1.4,2.8),col:o.pal.spark})}
+    rings.push({x:to.x,y:to.y,r0:4,r1:28,t0:now,dur:480,col:o.pal.core});
+    if(el){el.style.setProperty('--hit',`rgb(${o.pal.core})`);el.classList.remove('orbhit');void el.offsetWidth;el.classList.add('orbhit')}
+  }
+  function kick(){if(!raf)raf=requestAnimationFrame(frame)}
+  function frame(now){
+    raf=0;fit();cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
+    for(let i=orbs.length-1;i>=0;i--){
+      const o=orbs[i],tg=target(o.k),to=tg.pt,R=o.pal.r,t=Math.min(1,(now-o.t0)/o.dur),e=easeIn(t);
+      const mx=(o.from.x+to.x)/2,my=(o.from.y+to.y)/2,dx=to.x-o.from.x,dy=to.y-o.from.y;
+      const c1={x:mx-dy*o.bend,y:my+dx*o.bend-Math.hypot(dx,dy)*.18};
+      const x=(1-e)**2*o.from.x+2*(1-e)*e*c1.x+e*e*to.x,y=(1-e)**2*o.from.y+2*(1-e)*e*c1.y+e*e*to.y;
+      o.trail.unshift({x,y});if(o.trail.length>14)o.trail.pop();
+      if(Math.random()<.55)bits.push({x:x+rnd(-R/3,R/3),y:y+rnd(-R/3,R/3),vx:rnd(-.5,.5),vy:rnd(-.5,.5),g:0,life:rnd(220,380),t0:now,size:rnd(1,1.8),col:o.pal.spark});
+      cx.fillStyle=`rgba(${o.pal.edge},.28)`;cx.beginPath();cx.arc(x,y,R*.8,0,Math.PI*2);cx.fill();
+      o.trail.forEach((p,j)=>{if(j%3)return;cx.fillStyle=`rgba(${o.pal.edge},${.18*(1-j/o.trail.length)})`;cx.beginPath();cx.arc(p.x,p.y,R*.4,0,Math.PI*2);cx.fill()});
+      cx.globalCompositeOperation='lighter';
+      o.trail.forEach((p,j)=>{const a=(1-j/o.trail.length)*.5,rr=R*.44*(1-j/o.trail.length)+1;cx.fillStyle=`rgba(${o.pal.trail},${a})`;cx.beginPath();cx.arc(p.x,p.y,rr,0,Math.PI*2);cx.fill()});
+      const g=cx.createRadialGradient(x,y,0,x,y,R);
+      g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.28,`rgba(${o.pal.core},.95)`);g.addColorStop(.6,`rgba(${o.pal.mid},.35)`);g.addColorStop(1,`rgba(${o.pal.edge},0)`);
+      cx.fillStyle=g;cx.beginPath();cx.arc(x,y,R,0,Math.PI*2);cx.fill();cx.globalCompositeOperation='source-over';
+      if(t>=1){orbs.splice(i,1);arrive(o,to,tg.el)}
+    }
+    for(let i=rings.length-1;i>=0;i--){const r=rings[i],t=(now-r.t0)/r.dur;if(t>=1){rings.splice(i,1);continue}
+      cx.strokeStyle=`rgba(${r.col},${1-t})`;cx.lineWidth=2.5*(1-t)+.5;cx.beginPath();cx.arc(r.x,r.y,r.r0+(r.r1-r.r0)*(1-(1-t)**2),0,Math.PI*2);cx.stroke()}
+    for(let i=bits.length-1;i>=0;i--){const b=bits[i],t=(now-b.t0)/b.life;if(t>=1){bits.splice(i,1);continue}
+      b.vy+=b.g;b.x+=b.vx;b.y+=b.vy;const a=t>.65?(1-t)/.35:1;
+      cx.globalCompositeOperation='lighter';cx.fillStyle=`rgba(${b.col},${a})`;cx.fillRect(b.x-b.size/2,b.y-b.size/2,b.size,b.size);cx.globalCompositeOperation='source-over'}
+    if(orbs.length||rings.length||bits.length)kick();else cx.clearRect(0,0,innerWidth,innerHeight);
+  }
+  return {fire};
+})();
+
+LABS={root:$('#lab'),stage:$('#labStage'),lv:{},user:false,shown:'',x0:100,gap:170,W:540,bx:null,vis:false,raf:0,craf:0,lvl:0};
+new IntersectionObserver(es=>{LABS.vis=es[es.length-1].isIntersecting;labKick();chatKick()}).observe(LABS.root);
+addEventListener('resize',()=>{if(LABS.ben)labPlace()});
 {let l0=LEC;try{const v=localStorage.getItem('mse-lec');if(v&&LT[v])l0=v}catch(_){}setLec(l0);}
 empty();
 if(location.hash)route();

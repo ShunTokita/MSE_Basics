@@ -223,7 +223,12 @@ if MATH:
     sec_html = [unph(x) for x in sec_html]
     for t in tjs.values(): t['def'] = unph(t['def'])
 tpl = (ROOT / 'template.html').read_text(encoding='utf-8')
+# LABolic のドット絵（pixel/ 以下）を data URI にしてページに埋め込む。小さいので別ファイルにしない
+import base64
+PIX = {f'{p.parent.name}/{p.stem}': 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode()
+       for p in sorted((ROOT / 'pixel').glob('*/*.png'))}
 out = (tpl.replace('/*DATA*/', 'const DATA=' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + ';')
+          .replace('/*PIX*/', 'const PIX=' + json.dumps(PIX) + ';')
           .replace('<!--TOC-->', '\n'.join(toc_html))
           .replace('<!--SECTIONS-->', '\n'.join(sec_html))
           .replace('{{TITLE}}', html.escape(site['title']))
