@@ -346,7 +346,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 .def{font-size:15px;line-height:1.85}
 #card h4{margin:20px 0 6px;font-size:13px;color:var(--mute)}
 .jl{display:flex;flex-direction:column;gap:6px}
-.jb{display:flex;gap:10px;align-items:baseline;text-align:left;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:14px;line-height:1.5;text-decoration:none}
+.jb{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:14px;line-height:1.5;text-decoration:none}
 .jb:hover{border-color:var(--kw)}
 .jb .n{flex:none;font-size:12px;color:var(--mute)}
 .jb.dim{color:var(--mute)}
@@ -414,7 +414,7 @@ function openTerm(id,fromBack){
   if(!fromBack&&cur&&cur!==id)stack.push(cur);
   cur=id;
   const multi=t.lecs.length>1,kb=t.kindBy[LEC]||[t.kind,t.kindName];
-  const sec=t.sec.slice().sort((a,b)=>(a.lec===LEC?0:1)-(b.lec===LEC?0:1)).map(s=>`<a class="jb${s.ready?'':' dim'}" href="#${s.href}"><span class="n">${multi||s.lec!==LEC?esc(LT[s.lec])+'・':''}§${esc(s.no)}</span><span>「${esc(s.title)}」のセクションを表示${s.ready?'':'（本文は準備中）'}</span></a>`).join('');
+  const sec=t.sec.slice().sort((a,b)=>(a.lec===LEC?0:1)-(b.lec===LEC?0:1)).map(s=>`<a class="jb${s.ready?'':' dim'}" href="#${s.href}"><span class="n">${multi||s.lec!==LEC?esc(LT[s.lec])+'・':''}§${esc(s.no)}</span><span>「${esc(s.title)}」を表示${s.ready?'':'（本文は準備中）'}</span></a>`).join('');
   const tools=t.tools.map(x=>`<a class="jb" href="${esc(x.url)}" target="_blank" rel="noopener"><span>${esc(x.name)}を開く ↗</span></a>`).join('');
   const rel=t.rel.filter(r=>T[r]).map(r=>`<a href="#t-${r}" style="--g:${gcol(T[r].group)}"><i></i>${esc(T[r].name)}</a>`).join('');
   const refs=t.refs.map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener"><b>${esc(r.cite)}</b>${esc(r.text)}<br><span>${r.doi?'論文を開く ↗':'Google Scholar で探す ↗'}</span></a></li>`).join('');
