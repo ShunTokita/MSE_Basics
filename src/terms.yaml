@@ -16,6 +16,9 @@ groups:
   diff:
     name: 拡散
     color: '#4d7c0f'
+  strength:
+    name: 転位と強化
+    color: '#b83280'
   frac:
     name: 破壊
     color: '#d2502a'
@@ -968,39 +971,40 @@ terms:
   plastic:
     name: 塑性変形
     en: plastic deformation
-    kind: C
+    kind: A
     group: mech
     def: >-
-      力を取り除いても元に戻らない変形。金属では転位が動くことで起こる。第6章・第7章で学ぶ。
-    sec: {ch08: ["8-1", "8-3"]}
+      力を取り除いても元に戻らない変形。原子が結合を切ってはつなぎ直しながら移動することで起こり、金属では主に転位の運動による。
+    sec: {ch06: ["6-6a"], ch07: ["7-1"], ch08: ["8-1", "8-3"]}
     rel: [ductilefr, yieldstr]
   yieldstr:
     name: 降伏強さ
     en: yield strength
-    kind: C
+    aliases: [降伏強さ, 0.2%耐力, 降伏, 降伏点現象]
+    kind: A
     group: mech
     def: >-
-      材料が塑性変形を始める応力。第6章で学ぶ。
-    sec: {ch08: ["8-5a", "8-7"]}
+      材料が塑性変形を始める応力 $\sigma_y$。ひずみ 0.002 の点から弾性変形の直線と平行な線を引き、曲線と交わる点の応力として決める（0.2%耐力）。設計の基準になる。
+    sec: {ch06: ["6-6a", "6-11"], ch07: ["7-5", "7-8"], ch08: ["8-5a", "8-7"]}
     rel: [plastic, tensilestr]
   tensilestr:
     name: 引張強さ
     en: tensile strength
-    kind: C
+    kind: A
     group: mech
     def: >-
-      引張試験で、材料が耐えられる最大の応力。第6章で学ぶ。
-    sec: {ch08: ["8-7", "8-8"]}
+      公称応力－公称ひずみ曲線の最大の応力。引張で耐えられる最大の応力で、ここからくびれが始まる。
+    sec: {ch06: ["6-6b"], ch08: ["8-7", "8-8"]}
     rel: [yieldstr, fatlimit]
   necking:
     name: くびれ
     aliases: [くびれ, ネッキング]
     en: necking
-    kind: C
+    kind: A
     group: mech
     def: >-
-      引張試験の途中から、試験片の一部だけが細くなる現象。第6章で学ぶ。
-    sec: {ch08: ["8-3"]}
+      引張試験で引張強さに達した後、試験片の1か所だけが細くなる現象。その後の変形はくびれに集中し、そこで破断する。
+    sec: {ch06: ["6-6b", "6-7"], ch08: ["8-3"]}
     rel: [cupcone]
   grain:
     name: 結晶粒
@@ -1024,11 +1028,12 @@ terms:
   grainrefine:
     name: 結晶粒微細化
     en: grain size reduction
-    kind: C
-    group: struct
+    aliases: [結晶粒微細化, ホール・ペッチの式]
+    kind: A
+    group: strength
     def: >-
-      結晶粒を細かくして、粒界を増やすこと。室温では、粒界が転位の運動を妨げるので、強さと靱性がともに上がる。第7章で学ぶ。
-    sec: {ch08: ["8-6", "8-15"]}
+      結晶粒を細かくして、粒界を増やすこと。粒界が転位の運動をじゃまするので、室温では強さと靱性がともに上がる。降伏強さは結晶粒の直径の $-1/2$ 乗とともに大きくなる（ホール・ペッチの式）。
+    sec: {ch07: ["7-8"], ch08: ["8-6", "8-15"]}
     rel: [grain, dbtt, gbsliding]
   # ---------------------------------------------------------------- 第3章：結晶の構造
   crystalline:
@@ -1629,3 +1634,281 @@ terms:
       拡散などの現象が起こるために越えなければならない、エネルギーの障壁の高さ $Q_d$（J/mol）。$\ln D$ と $1/T$ のグラフの傾き $-Q_d/R$ から求められる。大きいほど、温度による変化が大きい。
     sec: {ch05: ["5-5a", "5-5b", "5-col"]}
     rel: [diffcoef]
+  # ---------------------------------------------------------------- 第6章：金属の機械的性質
+  engstress:
+    name: 公称応力
+    en: engineering stress
+    kind: A
+    group: mech
+    def: >-
+      かけた荷重 $F$ を、変形する前の断面積 $A_0$ で割った値 $\sigma = F/A_0$。単位は MPa（N/mm²）がよく使われる。
+    sec: {ch06: ["6-2a", "6-2b"]}
+    rel: [engstrain, truestress, hooke]
+  engstrain:
+    name: 公称ひずみ
+    en: engineering strain
+    kind: A
+    group: mech
+    def: >-
+      長さの変化 $\Delta l$ を、もとの長さ $l_0$ で割った値 $\varepsilon = \Delta l/l_0$。単位はない。
+    sec: {ch06: ["6-2a", "6-2b"]}
+    rel: [engstress, truestress]
+  shearstress:
+    name: せん断応力
+    aliases: [せん断応力, せん断ひずみ]
+    en: shear stress (shear strain)
+    kind: A
+    group: mech
+    def: >-
+      面に平行にかかる荷重を、その面の面積で割った応力 $\tau = F/A_0$。ずれの角度から求めるひずみをせん断ひずみ $\gamma$ という。転位を動かすのはせん断応力である。
+    sec: {ch06: ["6-2a"], ch07: ["7-2", "7-5"]}
+    rel: [engstress, shearmod, rss]
+  tensiletest:
+    name: 引張試験
+    aliases: [引張試験, 応力－ひずみ曲線]
+    en: tensile test (stress–strain curve)
+    kind: A
+    group: mech
+    def: >-
+      試験片を一定の速さで引き伸ばし、荷重と伸びを破断まで測る試験。結果を公称応力と公称ひずみに直した応力－ひずみ曲線から、多くの機械的特性を読み取る。
+    sec: {ch06: ["6-2b"]}
+    rel: [engstress, yieldstr, tensilestr]
+  elastic:
+    name: 弾性変形
+    en: elastic deformation
+    kind: A
+    group: mech
+    def: >-
+      力を取り除くと元に戻る変形。原子どうしの結合が伸び縮みするだけで、応力とひずみはふつう比例する（フックの法則）。
+    sec: {ch06: ["6-3", "6-8"]}
+    rel: [hooke, plastic, youngs]
+  hooke:
+    name: フックの法則
+    en: Hooke's law
+    kind: A
+    group: mech
+    def: >-
+      弾性変形で、応力とひずみが比例するという関係 $\sigma = E\varepsilon$。比例定数 $E$ が弾性率である。
+    sec: {ch06: ["6-3"]}
+    rel: [youngs, elastic]
+  youngs:
+    name: 弾性率
+    aliases: [弾性率, ヤング率]
+    en: modulus of elasticity (Young's modulus)
+    kind: A
+    group: mech
+    def: >-
+      フックの法則の比例定数 $E$。応力－ひずみ曲線のはじめの直線部分の傾きで、大きいほど変形しにくい（剛性が高い）。原子どうしの結合の強さで決まり、鋼はおよそ 200 GPa。
+    sec: {ch06: ["6-3", "6-5"]}
+    rel: [hooke, shearmod, poisson]
+  shearmod:
+    name: せん断弾性率
+    en: shear modulus
+    kind: A
+    group: mech
+    def: >-
+      せん断応力とせん断ひずみの比例定数 $G$（$\tau = G\gamma$）。等方的な材料では $E = 2G(1+\nu)$ の関係があり、多くの金属で $G$ は $E$ のおよそ 0.4 倍。
+    sec: {ch06: ["6-3", "6-5"]}
+    rel: [youngs, poisson]
+  poisson:
+    name: ポアソン比
+    en: Poisson's ratio
+    kind: A
+    group: mech
+    def: >-
+      引っ張ったときの、横の方向の縮みのひずみと、軸の方向の伸びのひずみの比 $\nu = -\varepsilon_x/\varepsilon_z$。多くの金属で 0.25〜0.35、上限は 0.5。
+    sec: {ch06: ["6-5"]}
+    rel: [youngs, shearmod]
+  proplimit:
+    name: 比例限
+    en: proportional limit
+    kind: A
+    group: mech
+    def: >-
+      応力－ひずみ曲線が、直線（フックの法則）から外れ始める点。正確に決めるのは難しい。
+    sec: {ch06: ["6-6a"]}
+    rel: [yieldstr]
+  resilience:
+    name: レジリエンス
+    aliases: [レジリエンス, レジリエンス係数]
+    en: resilience (modulus of resilience)
+    kind: A
+    group: mech
+    def: >-
+      弾性変形の範囲で材料が吸収し、力を取り除くと返すことのできるエネルギー。降伏までの応力－ひずみ曲線の下の面積をレジリエンス係数 $U_r = \sigma_y^2/2E$ という。ばねの材料に求められる。
+    sec: {ch06: ["6-6d"]}
+    rel: [toughness, yieldstr]
+  toughness:
+    name: 破壊エネルギー
+    en: toughness (static)
+    kind: A
+    group: mech
+    def: >-
+      破断するまでに、単位体積あたりに吸収されるエネルギー。破断までの応力－ひずみ曲線の下の面積で、強さと延性の両方が必要である。き裂のある材料の破壊靱性や、衝撃試験の吸収エネルギーとは別の量。
+    sec: {ch06: ["6-1", "6-6d"]}
+    rel: [resilience, ductility, fractough, absenergy]
+  ductility:
+    name: 延性
+    aliases: [延性, 脆性]
+    en: ductility (percent elongation, percent reduction in area)
+    kind: A
+    group: mech
+    def: >-
+      破断するまでにどれだけ塑性変形できるか。伸び（%EL）や絞り（%RA）で表す。破断までのひずみが約 5% より小さい材料を脆性という。
+    sec: {ch06: ["6-1", "6-6c"]}
+    rel: [tensilestr, toughness, ductilefr]
+  truestress:
+    name: 真応力
+    aliases: [真応力, 真ひずみ, 加工硬化指数]
+    en: true stress (true strain)
+    kind: A
+    group: mech
+    def: >-
+      荷重を、その瞬間の断面積で割った応力 $\sigma_T = F/A_i$。真ひずみは $\varepsilon_T = \ln(l_i/l_0)$。くびれた後も真応力は上がり続ける。降伏からくびれまでは $\sigma_T = K\varepsilon_T^{\,n}$ で近似でき、$n$ を加工硬化指数という。
+    sec: {ch06: ["6-7"]}
+    rel: [engstress, necking, workhard]
+  elasticrec:
+    name: 弾性回復
+    en: elastic strain recovery
+    kind: A
+    group: mech
+    def: >-
+      塑性変形させた後に荷重を取り除くと、弾性変形の分だけひずみが戻ること。曲線は、はじめの弾性変形の直線とほぼ平行にたどって下がる。
+    sec: {ch06: ["6-8"]}
+    rel: [elastic, workhard]
+  hardness:
+    name: 硬さ
+    aliases: [硬さ, ロックウェル硬さ, ブリネル硬さ, ビッカース硬さ, ヌープ硬さ]
+    en: hardness (Rockwell, Brinell, Vickers, Knoop)
+    kind: A
+    group: mech
+    def: >-
+      小さなへこみなど、局所的な塑性変形への抵抗の大きさ。硬い圧子を押し込み、くぼみの深さや大きさから求める。試験が簡単で試料をほとんど壊さず、鋼では引張強さも見積もれる。
+    sec: {ch06: ["6-10"]}
+    rel: [tensilestr]
+  safety:
+    name: 安全率
+    aliases: [安全率, 安全応力]
+    en: safety factor (safe stress)
+    kind: A
+    group: mech
+    def: >-
+      降伏強さをいくつで割った応力まで使うかを決める数 $N$。安全応力は $\sigma_w = \sigma_y/N$。ふつう 1.2〜4.0 程度で、経済性や壊れたときの影響の大きさなどから決める。
+    sec: {ch06: ["6-11"]}
+    rel: [yieldstr]
+  # ---------------------------------------------------------------- 第7章：転位と強化機構
+  slip:
+    name: すべり
+    aliases: [すべり, すべり線]
+    en: slip (slip lines)
+    kind: A
+    group: strength
+    def: >-
+      転位が動いて塑性変形が起こる過程。転位が結晶の外まで抜けると、表面に原子1つ分の段差ができる。段差は表面にすべり線として現れる。
+    sec: {ch07: ["7-1", "7-5", "7-6"]}
+    rel: [slipsys, dislocation]
+  slipsys:
+    name: すべり系
+    aliases: [すべり系, すべり面, すべり方向]
+    en: slip system (slip plane, slip direction)
+    kind: A
+    group: strength
+    def: >-
+      転位が動きやすい面（すべり面）と方向（すべり方向）の組み合わせ。すべり面は原子が最も密に並んだ面、すべり方向はその中の最も密な方向。FCC は $\{111\}\langle 110\rangle$ の12系。
+    sec: {ch07: ["7-1", "7-4"]}
+    rel: [slip, cpplane, rss]
+  disdensity:
+    name: 転位密度
+    en: dislocation density
+    kind: A
+    group: strength
+    def: >-
+      単位体積の中にある転位線の長さの合計（mm⁻²）。ていねいに凝固させた結晶で約 $10^3$ mm⁻²、強く変形させた金属で $10^9$〜$10^{10}$ mm⁻²。塑性変形で大きく増える。
+    sec: {ch07: ["7-3", "7-10"]}
+    rel: [dislocation, workhard]
+  strainfield:
+    name: ひずみ場
+    en: lattice strain (strain field)
+    kind: A
+    group: strength
+    def: >-
+      転位や溶質の原子のまわりにできる、格子のゆがみ。刃状転位では、余剰半面の側が圧縮、反対側が引張になる。転位どうし、転位と溶質原子の相互作用のもとになる。
+    sec: {ch07: ["7-3", "7-9", "7-10"]}
+    rel: [dislocation, solidsolstr, workhard]
+  rss:
+    name: 分解せん断応力
+    aliases: [分解せん断応力, 臨界分解せん断応力]
+    en: resolved shear stress (critical resolved shear stress)
+    kind: A
+    group: strength
+    def: >-
+      引張などの応力のうち、すべり面の上ですべり方向に向いたせん断応力の成分 $\tau_R = \sigma\cos\phi\cos\lambda$。その値が材料ごとに決まる臨界分解せん断応力 $\tau_{\mathrm{crss}}$ に達すると、すべりが始まる。
+    sec: {ch07: ["7-5"]}
+    rel: [slipsys, shearstress]
+  solidsolstr:
+    name: 固溶強化
+    en: solid-solution strengthening
+    kind: A
+    group: strength
+    def: >-
+      別の元素の原子を固溶させて、金属を強く硬くすること。溶質の原子がつくる格子のひずみが、転位の運動をじゃまする。
+    sec: {ch07: ["7-9"]}
+    rel: [solidsol, strainfield, grainrefine, workhard]
+  workhard:
+    name: 加工硬化
+    aliases: [加工硬化, ひずみ硬化]
+    en: strain hardening (work hardening)
+    kind: A
+    group: strength
+    def: >-
+      延性のある金属を塑性変形させると、強く硬くなる現象。変形で増えた転位どうしのひずみ場が、互いの運動をじゃまするために起こる。延性は下がる。
+    sec: {ch06: ["6-6b", "6-8"], ch07: ["7-10"]}
+    rel: [coldwork, disdensity, annealing]
+  coldwork:
+    name: 冷間加工
+    aliases: [冷間加工, 冷間加工度, 熱間加工]
+    en: cold working (percent cold work, hot working)
+    kind: A
+    group: strength
+    def: >-
+      再結晶温度より低い温度で行う塑性加工。変形の程度は断面積の減り方で表した冷間加工度（%CW）で表す。再結晶温度より高い温度での加工は熱間加工といい、加工硬化しない。
+    sec: {ch07: ["7-10", "7-11"]}
+    rel: [workhard, recryst]
+  annealing:
+    name: 焼なまし
+    aliases: [焼なまし, 焼鈍]
+    en: annealing
+    kind: A
+    group: strength
+    def: >-
+      金属を高い温度に保って、冷間加工でたまったひずみを取り除き、柔らかく延性のある状態に戻す熱処理。回復・再結晶・粒成長が起こる。
+    sec: {ch07: ["7-11"]}
+    rel: [recovery, recryst, graingrowth]
+  recovery:
+    name: 回復
+    en: recovery
+    kind: A
+    group: strength
+    def: >-
+      焼なましの初めに、転位が動いて並び替わり、たまっていたひずみのエネルギーの一部が解放される過程。転位は少し減るが、強さはあまり変わらない。
+    sec: {ch07: ["7-11"]}
+    rel: [recryst, annealing]
+  recryst:
+    name: 再結晶
+    aliases: [再結晶, 再結晶温度]
+    en: recrystallization (recrystallization temperature)
+    kind: A
+    group: strength
+    def: >-
+      冷間加工した金属の中に、ひずみのない等軸の新しい結晶粒が生まれ、成長すること。強さは下がり、延性は戻る。1時間で再結晶が終わる温度を再結晶温度といい、ふつう融点（K）の3分の1〜2分の1。
+    sec: {ch07: ["7-11"]}
+    rel: [recovery, graingrowth, coldwork]
+  graingrowth:
+    name: 粒成長
+    en: grain growth
+    kind: A
+    group: strength
+    def: >-
+      高い温度で、結晶粒が大きくなっていく現象。粒界のエネルギーを減らすことが原動力で、粒界をはさんだ原子の拡散によって粒界が動く。$d^n - d_0^n = Kt$ で表される。
+    sec: {ch07: ["7-13"]}
+    rel: [recryst, grainb, grainrefine]
