@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#16191d);--pane:light-dark(#f5f4f0,#1d2126);--ink:light-dark(#1b1e22,#e9e7e2);--mute:light-dark(#5d6670,#a3abb4);--line:light-dark(#e2dfd8,#2f353c);--acc:light-dark(#c8432b,#ef7a5f);--kw:light-dark(#1a5c9c,#86b9ee);--kwl:light-dark(#1a5c9c55,#86b9ee66);--kwbg:light-dark(#e6f0fa,#1f3346);--on:light-dark(#fff0b8,#5a4a12);--card:light-dark(#fff,#1d2126);--stage:light-dark(#fbfaf7,#13161a);--dot:light-dark(#e4e0d6,#2a2f35);--ok:light-dark(#2b8a6e,#4fbf99);--okink:light-dark(#1f6b55,#7fd6b6);--okbg:light-dark(#eef7f3,#173129);--rd:light-dark(#c98a00,#e8b44a);--rdink:light-dark(#8a5d00,#f0c870);--rdbg:light-dark(#fdf5e1,#352a12);--sub:light-dark(#5d5a54,#9a968e);--sub2:light-dark(#7a776f,#8a867e);--edge:light-dark(#8d8a83,#7d7a73);--k1:#3db8eb;--k2:#e25e9d;--k3:#aacc03;--tbbg:light-dark(#f7fbfd,#1a2228);--tbline:light-dark(#cfe7f3,#2c4250)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191d);--pane:light-dark(#f5f4f0,#1d2126);--ink:light-dark(#1b1e22,#e9e7e2);--mute:light-dark(#5d6670,#a3abb4);--line:light-dark(#e2dfd8,#2f353c);--acc:light-dark(#c8432b,#ef7a5f);--kw:light-dark(#1a5c9c,#86b9ee);--kwl:light-dark(#1a5c9c55,#86b9ee66);--kwbg:light-dark(#e6f0fa,#1f3346);--on:light-dark(#fff0b8,#5a4a12);--card:light-dark(#fff,#1d2126);--stage:light-dark(#fbfaf7,#13161a);--dot:light-dark(#e4e0d6,#2a2f35);--ok:light-dark(#2b8a6e,#4fbf99);--okink:light-dark(#1f6b55,#7fd6b6);--okbg:light-dark(#eef7f3,#173129);--rd:light-dark(#c98a00,#e8b44a);--rdink:light-dark(#8a5d00,#f0c870);--rdbg:light-dark(#fdf5e1,#352a12);--sub:light-dark(#5d5a54,#9a968e);--sub2:light-dark(#7a776f,#8a867e);--edge:light-dark(#8d8a83,#7d7a73);--k1:#3db8eb;--k2:#e25e9d;--k3:#aacc03;--tbbg:light-dark(#f7fbfd,#1a2228);--tbline:light-dark(#cfe7f3,#2c4250);--kwrd:light-dark(#b35900,#ffae42);--kwok:light-dark(#0b8445,#3fcf85)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 .th .ic::before{content:'☾';margin-right:4px}:root.isdark .th .ic::before{content:'☀'}
 @media(max-width:700px){.th .tx{display:none}.th .ic::before{margin:0}}
@@ -192,6 +192,9 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .sec ul{padding-left:1.3em;margin:0 0 1em}
 a.k{color:var(--kw);text-decoration:underline;text-decoration-color:var(--kwl);text-decoration-thickness:1px;text-underline-offset:3px;border-radius:3px;cursor:pointer}
 a.k:hover{background:var(--kwbg);text-decoration-color:var(--kw)}
+/* 学習状況をリンクの文字色で示す（読了：橙、学習終了：緑）。黒字と見分けやすいよう彩度を高めにする */
+a.k.read{color:var(--kwrd);text-decoration-color:var(--kwrd)}
+a.k.done{color:var(--kwok);text-decoration-color:var(--kwok)}
 a.k.on{background:var(--on);color:var(--ink);text-decoration-color:var(--ink)}
 body.quiet a.k{color:inherit;text-decoration-style:dotted;text-decoration-color:var(--mute)}
 body.quiet a.k.on{background:var(--on)}
@@ -622,6 +625,7 @@ function paintL(){
   $$('#doc section.sec').forEach(s=>mark(s,ST('s',s.id)));
   $$('#tree a[data-s]').forEach(a=>mark(a,ST('s',a.dataset.s)));
   $$('#card .rel a[href^="#t-"]').forEach(a=>mark(a,ST('t',a.getAttribute('href').slice(3))));
+  $$('a.k[data-t]').forEach(a=>mark(a,ST('t',a.dataset.t)));   // 本文・説明文中の用語リンク
   $$('#svg g.n').forEach(g=>mark(g,ST('t',g.dataset.id)));
   const secs=$$(`#doc .lec[data-l="${LEC}"] section.sec:not(.stub)`).map(s=>s.id),tl=Object.keys(T).filter(id=>T[id].lecs.includes(LEC));
   const ns=secs.length,nt=tl.length,[ds,rs]=cnt('s',secs),[dt,rt]=cnt('t',tl),pc=(a,n)=>(n?a/n*100:0)+'%';
