@@ -1,6 +1,15 @@
 # 用語集（全章共通）。sec は {章id: [節id, …]}。kind は A（本文で説明）・B（本文では名前のみ）・C（前提知識）
 # 用語マップでは groups の最初のグループが中央に置かれる
 groups:
+  mat:
+    name: 材料と性質
+    color: '#c0587e'
+  atom:
+    name: 原子と電子
+    color: '#5b6bbf'
+  bond:
+    name: 原子間の結合
+    color: '#2f9aa0'
   frac:
     name: 破壊
     color: '#d2502a'
@@ -17,6 +26,510 @@ groups:
     name: 結晶と組織
     color: '#2b8a6e'
 terms:
+  # ---------------------------------------------------------------- 第1章：材料と性質
+  matsci:
+    name: 材料科学
+    en: materials science
+    kind: A
+    group: mat
+    def: >-
+      材料の構造と性質の関係を調べ、材料がなぜその性質をもつのかを明らかにする学問。
+    sec: {ch01: ["1-2a"]}
+    rel: [mateng, pspp]
+  mateng:
+    name: 材料工学
+    en: materials engineering
+    kind: A
+    group: mat
+    def: >-
+      構造と性質の関係をもとに、目的の性質が出るように材料の構造を設計し、材料をつくる学問。
+    sec: {ch01: ["1-2a"]}
+    rel: [matsci, pspp]
+  nanostr:
+    name: ナノ構造
+    en: nanostructure
+    kind: A
+    group: mat
+    def: >-
+      大きさがおおむね 100 nm より小さい粒子などがつくる構造。
+    sec: {ch01: ["1-2a"]}
+    rel: [microstr, nanomat]
+  microstr:
+    name: ミクロ組織
+    en: microstructure
+    kind: A
+    group: mat
+    def: >-
+      顕微鏡で観察できる大きさ（およそ 100 nm〜数 mm）の、材料の内部の構造。結晶粒の大きさや形などを含み、材料の性質に大きく影響する。
+    sec: {ch01: ["1-2a", "1-2c"]}
+    rel: [nanostr, pspp]
+  mechprop:
+    name: 機械的特性
+    aliases: [機械的特性, 機械的性質]
+    en: mechanical properties
+    kind: A
+    group: mat
+    def: >-
+      力を加えたときの変形や破壊にかかわる性質。弾性率（変形のしにくさ）、強さ、延性、壊れにくさなど。第6〜8章で学ぶ。
+    sec: {ch01: ["1-2b"]}
+    rel: [elecprop, thermprop, magprop, optprop, deterprop]
+  elecprop:
+    name: 電気的特性
+    aliases: [電気的特性, 電気的性質]
+    en: electrical properties
+    kind: A
+    group: mat
+    def: >-
+      電場をかけたときの応答にかかわる性質。電気伝導率、誘電率など。
+    sec: {ch01: ["1-2b"]}
+    rel: [mechprop, semicond]
+  thermprop:
+    name: 熱的特性
+    aliases: [熱的特性, 熱的性質]
+    en: thermal properties
+    kind: A
+    group: mat
+    def: >-
+      温度の変化や温度差に対する応答にかかわる性質。熱膨張、熱容量、熱伝導率など。
+    sec: {ch01: ["1-2b"]}
+    rel: [mechprop]
+  magprop:
+    name: 磁気的特性
+    aliases: [磁気的特性, 磁気的性質]
+    en: magnetic properties
+    kind: A
+    group: mat
+    def: >-
+      磁場をかけたときの応答にかかわる性質。磁化のしやすさなど。
+    sec: {ch01: ["1-2b"]}
+    rel: [mechprop]
+  optprop:
+    name: 光学的特性
+    aliases: [光学的特性, 光学的性質]
+    en: optical properties
+    kind: A
+    group: mat
+    def: >-
+      光（電磁波）に対する応答にかかわる性質。屈折率、反射率、透明・半透明・不透明など。
+    sec: {ch01: ["1-2b"]}
+    rel: [mechprop]
+  deterprop:
+    name: 劣化特性
+    en: deteriorative characteristics
+    kind: A
+    group: mat
+    def: >-
+      周囲の環境との化学的な反応にかかわる性質。金属の耐食性など。
+    sec: {ch01: ["1-2b"]}
+    rel: [mechprop]
+  pspp:
+    name: 加工・構造・特性・性能
+    en: processing–structure–properties–performance
+    kind: A
+    group: mat
+    def: >-
+      材料を設計し、つくり、使うときに考える4つの要素とその関係。加工が構造を決め、構造が特性を決め、特性が製品の性能を決める。
+      材料科学・工学の中心となる考え方とされる。
+    sec: {ch01: ["1-2c"]}
+    rel: [matsci, mateng, microstr]
+  tradeoff:
+    name: トレードオフ
+    en: trade-off
+    kind: A
+    group: mat
+    def: >-
+      ある性質を良くすると、別の性質が悪くなる関係。強さと延性がよい例で、材料を選ぶときは性質どうしの折り合いをつける必要がある。
+    sec: {ch01: ["1-3"]}
+    rel: [ashby]
+  metalmat:
+    name: 金属材料
+    en: metals
+    kind: A
+    group: mat
+    def: >-
+      金属元素からなる材料。原子が規則正しく密に並び、変形しにくく強いうえに延性がある。自由電子をもつため、電気と熱をよく通し、金属光沢がある。
+    sec: {ch01: ["1-4"]}
+    rel: [ceramics, polymer, composite, metallic]
+  ceramics:
+    name: セラミックス
+    en: ceramics
+    kind: A
+    group: mat
+    def: >-
+      金属元素と非金属元素の化合物からなる材料。酸化物・窒化物・炭化物が多い。硬く変形しにくいが脆い。電気と熱を通しにくく、高温や厳しい環境に強い。
+    sec: {ch01: ["1-4"], ch02: ["2-6a", "2-8"]}
+    rel: [metalmat, polymer, composite, ionic]
+  polymer:
+    name: 高分子
+    aliases: [高分子, ポリマー]
+    en: polymers
+    kind: A
+    group: mat
+    def: >-
+      プラスチックやゴムなど、炭素と水素を主とする非常に大きな分子（多くは鎖状）からなる材料。軽く柔らかく、形をつくりやすい。比較的低い温度で軟らかくなる。
+    sec: {ch01: ["1-4"], ch02: ["2-6b", "2-8"]}
+    rel: [metalmat, ceramics, composite, covalent]
+  composite:
+    name: 複合材料
+    en: composites
+    kind: A
+    group: mat
+    def: >-
+      2種類以上の材料を組み合わせ、1種類の材料では得られない性質の組み合わせをねらった材料。ガラス繊維強化プラスチック（GFRP）や炭素繊維強化プラスチック（CFRP）など。
+    sec: {ch01: ["1-4"]}
+    rel: [metalmat, ceramics, polymer]
+  ashby:
+    name: 材料選択チャート
+    aliases: [材料選択チャート, アシュビーチャート]
+    en: materials selection chart (Ashby chart)
+    kind: A
+    group: mat
+    def: >-
+      2つの性質を縦軸と横軸（ふつう対数目盛）にとり、材料のグループごとに値の範囲を囲んだ図。性質のトレードオフを見ながら材料を選ぶのに使う。
+    sec: {ch01: ["1-4"]}
+    rel: [tradeoff]
+  advmat:
+    name: 先進材料
+    en: advanced materials
+    kind: A
+    group: mat
+    def: >-
+      高度な技術を使った製品に使われる材料。半導体、生体材料、スマート材料、ナノ材料などがある。
+    sec: {ch01: ["1-5"]}
+    rel: [semicond, biomat, smartmat, nanomat]
+  semicond:
+    name: 半導体
+    en: semiconductors
+    kind: A
+    group: mat
+    def: >-
+      電気の通しやすさが、導体（金属）と絶縁体（セラミックス・高分子）の中間にある材料。ごく微量の不純物で電気的特性が大きく変わる。ケイ素が代表。
+    sec: {ch01: ["1-5"], ch02: ["2-6b"]}
+    rel: [advmat, elecprop]
+  biomat:
+    name: 生体材料
+    aliases: [生体材料, バイオマテリアル]
+    en: biomaterials
+    kind: A
+    group: mat
+    def: >-
+      人工関節など、体の中に埋め込んで使う材料。体の組織や体液となじみ、有害な反応を起こさないこと（生体適合性）が求められる。
+    sec: {ch01: ["1-5"]}
+    rel: [advmat]
+  smartmat:
+    name: スマート材料
+    en: smart materials
+    kind: A
+    group: mat
+    def: >-
+      周囲の変化を感じ取り、決まった仕方で応答する材料や、それを組み込んだシステム。形状記憶合金、圧電セラミックス、磁歪材料などが使われる。
+    sec: {ch01: ["1-5"]}
+    rel: [advmat]
+  nanomat:
+    name: ナノ材料
+    en: nanomaterials
+    kind: A
+    group: mat
+    def: >-
+      化学組成ではなく大きさで分類される材料で、構造の大きさがおおむね 100 nm 以下のもの。表面の原子の割合が大きく、大きな塊とは違う性質が現れることがある。
+    sec: {ch01: ["1-5"]}
+    rel: [advmat, nanostr]
+  # ---------------------------------------------------------------- 第2章：原子と電子
+  atomicnum:
+    name: 原子番号
+    en: atomic number
+    kind: A
+    group: atom
+    def: >-
+      原子核の中の陽子の数。記号 $Z$。元素の種類を決める。電気的に中性の原子では、電子の数も $Z$ に等しい。
+    sec: {ch02: ["2-2", "2-4"]}
+    rel: [isotope, ptable]
+  isotope:
+    name: 同位体
+    en: isotope
+    kind: A
+    group: atom
+    def: >-
+      陽子の数（原子番号）が同じで、中性子の数が違う原子。同じ元素だが、質量が違う。
+    sec: {ch02: ["2-2"]}
+    rel: [atomicnum, atomicwt]
+  atomicwt:
+    name: 原子量
+    en: atomic weight
+    kind: A
+    group: atom
+    def: >-
+      元素の、天然に存在する同位体の質量を、存在する割合で平均した値。amu/原子 または g/mol で表し、2つの数値は等しい。
+    sec: {ch02: ["2-2"]}
+    rel: [isotope, amu, mole]
+  amu:
+    name: 原子質量単位
+    en: atomic mass unit (amu)
+    kind: A
+    group: atom
+    def: >-
+      原子の質量を表す単位。炭素12（¹²C）の原子1個の質量の12分の1を 1 amu とする。
+    sec: {ch02: ["2-2"]}
+    rel: [atomicwt, mole]
+  mole:
+    name: モル
+    aliases: [モル, アボガドロ数]
+    en: mole
+    kind: A
+    group: atom
+    def: >-
+      $6.022\times10^{23}$ 個（アボガドロ数）の原子や分子の集まり。1 amu/原子 は 1 g/mol に等しい。
+    sec: {ch02: ["2-2"]}
+    rel: [amu, atomicwt]
+  qmech:
+    name: 量子力学
+    en: quantum mechanics
+    kind: A
+    group: atom
+    def: >-
+      原子や電子のふるまいを扱う物理学の体系。電子のエネルギーがとびとびの値しかとれない（量子化）ことなどを示す。
+    sec: {ch02: ["2-3a"]}
+    rel: [bohr, wavemech]
+  bohr:
+    name: ボーアの原子模型
+    en: Bohr atomic model
+    kind: A
+    group: atom
+    def: >-
+      電子が原子核のまわりの決まった軌道を回る粒子と考える、初期の原子のモデル。電子のエネルギーの量子化を取り入れている。
+    sec: {ch02: ["2-3a"]}
+    rel: [wavemech, qmech]
+  wavemech:
+    name: 波動力学モデル
+    en: wave-mechanical model
+    kind: A
+    group: atom
+    def: >-
+      電子が波と粒子の両方の性質をもつと考える原子のモデル。電子の位置を、存在する確率の分布（電子雲）で表す。
+    sec: {ch02: ["2-3a", "2-3b"]}
+    rel: [bohr, quantnum]
+  quantnum:
+    name: 量子数
+    aliases: [量子数, 主量子数, 方位量子数, 磁気量子数, スピン量子数]
+    en: quantum numbers
+    kind: A
+    group: atom
+    def: >-
+      原子の中の電子の状態を表す4つの数。主量子数 $n$（殻）、方位量子数 $l$（副殻と軌道の形）、磁気量子数 $m_l$（軌道の数）、スピン量子数 $m_s$（スピンの向き）。
+    sec: {ch02: ["2-3b"]}
+    rel: [pauli, econfig]
+  pauli:
+    name: パウリの排他原理
+    en: Pauli exclusion principle
+    kind: A
+    group: atom
+    def: >-
+      1つの軌道には、スピンが逆向きの電子が2個までしか入れないという原理。s, p, d, f の副殻には、それぞれ最大 2, 6, 10, 14 個の電子が入る。
+    sec: {ch02: ["2-3b"]}
+    rel: [quantnum, econfig]
+  econfig:
+    name: 電子配置
+    en: electron configuration
+    kind: A
+    group: atom
+    def: >-
+      原子の電子が、各副殻にいくつ入っているかを表したもの。ナトリウムなら $1s^2 2s^2 2p^6 3s^1$ と書く。
+    sec: {ch02: ["2-3b"]}
+    rel: [groundst, valence, pauli]
+  groundst:
+    name: 基底状態
+    en: ground state
+    kind: A
+    group: atom
+    def: >-
+      すべての電子が、許される範囲で最も低いエネルギーの状態に入っている原子の状態。
+    sec: {ch02: ["2-3b"]}
+    rel: [econfig]
+  valence:
+    name: 価電子
+    en: valence electron
+    kind: A
+    group: atom
+    def: >-
+      いちばん外側の殻にある電子。原子どうしの結合にかかわり、材料の多くの性質を決める。
+    sec: {ch02: ["2-3b", "2-6a", "2-6b", "2-6c"]}
+    rel: [econfig, primary]
+  ptable:
+    name: 周期表
+    en: periodic table
+    kind: A
+    group: atom
+    def: >-
+      元素を原子番号の順に並べ、電子配置が似た元素が同じ縦の列（族）に来るようにした表。同じ族の元素は性質が似ている。
+    sec: {ch02: ["2-4"]}
+    rel: [atomicnum, electroneg]
+  electroneg:
+    name: 電気陰性度
+    aliases: [電気陰性度, 電気的に陽性, 電気的に陰性]
+    en: electronegativity
+    kind: A
+    group: atom
+    def: >-
+      原子が電子を引きつける強さを表す値。周期表の左下から右上に向かって大きくなる。電子を手放しやすい元素を電気的に陽性、受け取りやすい元素を電気的に陰性という。
+    sec: {ch02: ["2-4", "2-6b", "2-8"]}
+    rel: [ptable, ionicchar]
+  # ---------------------------------------------------------------- 第2章：原子間の結合
+  bondenergy:
+    name: 結合エネルギー
+    en: bonding energy
+    kind: A
+    group: bond
+    def: >-
+      2つの原子の正味のエネルギーが最小になる点での、エネルギーの大きさ $E_0$。2つの原子を無限に遠くまで引き離すのに必要なエネルギーである。大きいほど融点が高い。
+    sec: {ch02: ["2-5", "2-6a", "2-6c"]}
+    rel: [eqspacing, primary]
+  eqspacing:
+    name: 平衡原子間距離
+    en: equilibrium spacing
+    kind: A
+    group: bond
+    def: >-
+      2つの原子の間の引力と斥力が釣り合い、正味の力がゼロになる原子間の距離 $r_0$。正味のエネルギーはこの距離で最小になる。多くの原子で約 0.3 nm。
+    sec: {ch02: ["2-5"]}
+    rel: [bondenergy]
+  primary:
+    name: 一次結合
+    en: primary bond
+    kind: A
+    group: bond
+    def: >-
+      原子どうしを結びつける強い結合。イオン結合・共有結合・金属結合の3種類があり、どれも価電子がかかわる。
+    sec: {ch02: ["2-6a"]}
+    rel: [ionic, covalent, metallic, secondary]
+  ionic:
+    name: イオン結合
+    en: ionic bonding
+    kind: A
+    group: bond
+    def: >-
+      金属原子が非金属原子に価電子を渡してできた、正と負のイオンがクーロン力で引き合う結合。方向性がない。セラミックスに多い。
+    sec: {ch02: ["2-6a", "2-8"]}
+    rel: [coulomb, primary, ceramics]
+  coulomb:
+    name: クーロン力
+    en: coulombic force
+    kind: A
+    group: bond
+    def: >-
+      電荷どうしが引き合う、または反発し合う力。イオン結合では、正と負のイオンがこの力で引き合う。
+    sec: {ch02: ["2-6a"]}
+    rel: [ionic]
+  covalent:
+    name: 共有結合
+    en: covalent bonding
+    kind: A
+    group: bond
+    def: >-
+      電気陰性度の差が小さい原子どうしが、価電子を出し合って共有する結合。方向性がある。ダイヤモンド、ケイ素、多くの分子や高分子に見られる。
+    sec: {ch02: ["2-6b", "2-8"]}
+    rel: [hybrid, primary, polymer]
+  hybrid:
+    name: 混成軌道
+    en: hybrid orbitals (hybridization)
+    kind: A
+    group: bond
+    def: >-
+      2つ以上の原子軌道が混ざってできる、性質のそろった新しい軌道。炭素では、正四面体の向きにのびる sp³ 混成（ダイヤモンド）や、平面内に 120° ずつ開く sp² 混成（黒鉛）がある。
+    sec: {ch02: ["2-6b"]}
+    rel: [covalent]
+  metallic:
+    name: 金属結合
+    en: metallic bonding
+    kind: A
+    group: bond
+    def: >-
+      価電子が自由電子となって金属全体を動き回り、正の電荷をもつイオン芯どうしを結びつける結合。方向性がない。電気や熱をよく通す性質のもとになる。
+    sec: {ch02: ["2-6c", "2-8"]}
+    rel: [freeel, primary, metalmat]
+  freeel:
+    name: 自由電子
+    aliases: [自由電子, 電子の海, イオン芯]
+    en: free electrons (sea of electrons, ion cores)
+    kind: A
+    group: bond
+    def: >-
+      金属の中で特定の原子に縛られず、全体を自由に動き回る価電子。「電子の海」とも呼ぶ。残りの電子と原子核は、正の電荷をもつイオン芯になる。
+    sec: {ch02: ["2-6c"]}
+    rel: [metallic]
+  secondary:
+    name: 二次結合
+    aliases: [二次結合, ファンデルワールス結合]
+    en: secondary bond (van der Waals bond)
+    kind: A
+    group: bond
+    def: >-
+      電気双極子どうしの引き合いによる弱い結合。ファンデルワールス結合とも呼ぶ。結合エネルギーは 4〜30 kJ/mol 程度で、一次結合よりずっと弱い。
+    sec: {ch02: ["2-7", "2-8"]}
+    rel: [dipole, hbond, primary]
+  dipole:
+    name: 電気双極子
+    aliases: [電気双極子, 双極子]
+    en: electric dipole
+    kind: A
+    group: bond
+    def: >-
+      原子や分子の中で、正の電荷の中心と負の電荷の中心がずれて、一方の端が正、他方の端が負になったもの。二次結合のもとになる。
+    sec: {ch02: ["2-7"]}
+    rel: [secondary, polar]
+  polar:
+    name: 極性分子
+    en: polar molecule
+    kind: A
+    group: bond
+    def: >-
+      正と負の電荷の配置がかたよっていて、もともと双極子をもつ分子。HCl や H₂O など。
+    sec: {ch02: ["2-7"]}
+    rel: [dipole, hbond]
+  hbond:
+    name: 水素結合
+    en: hydrogen bond
+    kind: A
+    group: bond
+    def: >-
+      水素がフッ素・酸素・窒素と共有結合した分子どうしの間の、二次結合の中で最も強い結合。水素の端がほぼむき出しの陽子になり、隣の分子の負の端と引き合う。
+    sec: {ch02: ["2-7"]}
+    rel: [secondary, polar]
+  mixedbond:
+    name: 混合結合
+    en: mixed bonding
+    kind: A
+    group: bond
+    def: >-
+      2種類以上の結合の性質をあわせもつ結合。共有結合とイオン結合、共有結合と金属結合（半金属）、金属結合とイオン結合（金属間化合物）の混合がある。
+    sec: {ch02: ["2-8"]}
+    rel: [ionicchar, metalloid, intermetal]
+  ionicchar:
+    name: イオン結合性の割合
+    en: percent ionic character (%IC)
+    kind: A
+    group: bond
+    def: >-
+      結合のうち、イオン結合の性質が占める割合。2つの元素の電気陰性度の差が大きいほど大きい。
+    sec: {ch02: ["2-8"]}
+    rel: [electroneg, mixedbond]
+  metalloid:
+    name: 半金属
+    en: metalloids (semi-metals)
+    kind: A
+    group: bond
+    def: >-
+      B, Si, Ge, As など、共有結合と金属結合が混ざった結合をもち、金属と非金属の中間の性質を示す元素。
+    sec: {ch02: ["2-4", "2-8"]}
+    rel: [mixedbond]
+  intermetal:
+    name: 金属間化合物
+    en: intermetallic compounds
+    kind: A
+    group: bond
+    def: >-
+      2種類以上の金属からなる化合物。電気陰性度の差が大きいと、金属結合にイオン結合の性質が混ざる。
+    sec: {ch02: ["2-8"]}
+    rel: [mixedbond]
   # ---------------------------------------------------------------- 破壊
   fracture:
     name: 破壊

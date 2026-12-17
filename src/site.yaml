@@ -3,7 +3,7 @@ title: 材料工学基礎
 subtitle: 教科書（Callister）を読むための解説と用語集
 book: "W. D. Callister, Jr., D. G. Rethwisch, Materials Science and Engineering: An Introduction, 10th edition"
 chapters:
-  - {id: ch01, num: 1, title: はじめに, en: Introduction}
+  - {id: ch01, num: 1, title: 材料工学への入り口, en: Introduction}
   - {id: ch02, num: 2, title: 原子の構造と原子間結合, en: Atomic Structure and Interatomic Bonding}
   - {id: ch03, num: 3, title: 結晶の構造, en: The Structure of Crystalline Solids}
   - {id: ch04, num: 4, title: 固体中の欠陥, en: Imperfections in Solids}
