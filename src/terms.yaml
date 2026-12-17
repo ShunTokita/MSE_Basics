@@ -999,20 +999,21 @@ terms:
   grain:
     name: 結晶粒
     en: grain
-    kind: C
+    kind: A
     group: struct
     def: >-
-      多結晶体をつくる、1つ1つの小さな結晶。隣り合う結晶粒は結晶の向きが違い、その境目が粒界である。第4章で学ぶ。
-    sec: {ch08: ["8-4", "8-15"]}
-    rel: [grainb]
+      多結晶をつくる、1つ1つの小さな結晶。隣り合う結晶粒は結晶の向き（結晶方位）が違い、その境目が粒界である。
+    sec: {ch03: ["3-13"], ch08: ["8-4", "8-15"]}
+    rel: [grainb, polycr]
   grainb:
     name: 粒界
+    aliases: [粒界, 結晶粒界]
     en: grain boundary
-    kind: C
+    kind: A
     group: struct
     def: >-
-      隣り合う結晶粒の境目。原子の並びが乱れている。第4章で学ぶ。
-    sec: {ch08: ["8-4", "8-15"]}
+      隣り合う結晶粒の境目。結晶の向きが違うため、原子の並びがずれている。第4章で詳しく学ぶ。
+    sec: {ch03: ["3-13"], ch08: ["8-4", "8-15"]}
     rel: [grain, intergran, gbsliding]
   grainrefine:
     name: 結晶粒微細化
@@ -1023,3 +1024,284 @@ terms:
       結晶粒を細かくして、粒界を増やすこと。室温では、粒界が転位の運動を妨げるので、強さと靱性がともに上がる。第7章で学ぶ。
     sec: {ch08: ["8-6", "8-15"]}
     rel: [grain, dbtt, gbsliding]
+  # ---------------------------------------------------------------- 第3章：結晶の構造
+  crystalline:
+    name: 結晶質
+    en: crystalline
+    kind: A
+    group: struct
+    def: >-
+      原子が長い距離にわたって、周期的にくり返し並んでいる（長距離秩序をもつ）状態や材料。金属はすべて、セラミックスの多くと一部の高分子も結晶になる。
+    sec: {ch03: ["3-1"]}
+    rel: [amorphous, crystalstr]
+  amorphous:
+    name: 非晶質
+    aliases: [非晶質, アモルファス]
+    en: noncrystalline (amorphous)
+    kind: A
+    group: struct
+    def: >-
+      長い距離にわたる規則正しい原子の並びをもたない固体。原子の並びが液体に似ている。構造が複雑な物質や、速く冷やした物質がなりやすい。無機ガラスが代表例。
+    sec: {ch03: ["3-1", "3-16"]}
+    rel: [crystalline]
+  crystalstr:
+    name: 結晶構造
+    en: crystal structure
+    kind: A
+    group: struct
+    def: >-
+      結晶の中で、原子・イオン・分子が空間にどう並んでいるか。単位胞の形と、その中の原子の位置で表す。
+    sec: {ch03: ["3-1", "3-4a", "3-7"]}
+    rel: [unitcell, crystsys]
+  hardsphere:
+    name: 剛体球モデル
+    en: atomic hard-sphere model
+    kind: A
+    group: struct
+    def: >-
+      原子を直径の決まった硬い球とみなし、最も近い原子どうしが接していると考えるモデル。結晶構造を考えるときの基本になる。
+    sec: {ch03: ["3-1"]}
+    rel: [unitcell, apf]
+  lattice:
+    name: 格子
+    en: lattice
+    kind: A
+    group: struct
+    def: >-
+      結晶の中の原子の位置（剛体球の中心）にあたる点の、3次元的な並び。
+    sec: {ch03: ["3-1"]}
+    rel: [unitcell]
+  unitcell:
+    name: 単位胞
+    en: unit cell
+    kind: A
+    group: struct
+    def: >-
+      結晶構造をつくる、くり返しの基本単位。各辺の方向に辺の長さの整数倍だけずらしていくと、結晶の中のすべての原子の位置が再現できる。ふつうは最も対称性の高い平行六面体を選ぶ。
+    sec: {ch03: ["3-1", "3-4b", "3-7"]}
+    rel: [crystalstr, latparam]
+  fcc:
+    name: 面心立方構造
+    aliases: [面心立方構造, FCC]
+    en: face-centered cubic (FCC)
+    kind: A
+    group: struct
+    def: >-
+      立方体の単位胞の8つの頂点と6つの面の中心に原子がある結晶構造。単位胞あたり4個、配位数12、原子充填率0.74。$a = 2R\sqrt{2}$。銅、アルミニウム、金など。
+    sec: {ch03: ["3-4a", "3-4b", "3-12"]}
+    rel: [bcc, hcp, cpplane]
+  bcc:
+    name: 体心立方構造
+    aliases: [体心立方構造, BCC]
+    en: body-centered cubic (BCC)
+    kind: A
+    group: struct
+    def: >-
+      立方体の単位胞の8つの頂点と中心に原子がある結晶構造。単位胞あたり2個、配位数8、原子充填率0.68。$a = 4R/\sqrt{3}$。室温の鉄、クロム、タングステンなど。
+    sec: {ch03: ["3-4a", "3-4b"]}
+    rel: [fcc, hcp]
+  hcp:
+    name: 六方最密充填構造
+    aliases: [六方最密充填構造, HCP]
+    en: hexagonal close-packed (HCP)
+    kind: A
+    group: struct
+    def: >-
+      六角柱の単位胞の上下の面と中間の層に原子がある結晶構造。単位胞あたり6個、配位数12、原子充填率0.74。最密面を ABAB… と積み重ねた構造。マグネシウム、チタン、亜鉛など。
+    sec: {ch03: ["3-4a", "3-4b", "3-12"]}
+    rel: [fcc, bcc, cpplane]
+  simplecubic:
+    name: 単純立方構造
+    en: simple cubic (SC)
+    kind: A
+    group: struct
+    def: >-
+      立方体の単位胞の頂点だけに原子がある結晶構造。原子の詰まり方が粗いため、金属元素ではほとんど見られない。
+    sec: {ch03: ["3-4a"]}
+    rel: [fcc, bcc]
+  coordnum:
+    name: 配位数
+    en: coordination number
+    kind: A
+    group: struct
+    def: >-
+      1つの原子に接している、最も近い原子の数。FCC と HCP は12、BCC は8。
+    sec: {ch03: ["3-4b"]}
+    rel: [apf]
+  apf:
+    name: 原子充填率
+    aliases: [原子充填率, APF]
+    en: atomic packing factor (APF)
+    kind: A
+    group: struct
+    def: >-
+      単位胞の体積のうち、原子（剛体球）が占める体積の割合。FCC と HCP は0.74（同じ大きさの球で最大）、BCC は0.68。
+    sec: {ch03: ["3-4b", "3-12"]}
+    rel: [coordnum, hardsphere]
+  theodens:
+    name: 理論密度
+    en: theoretical density
+    kind: A
+    group: struct
+    def: >-
+      結晶構造と単位胞の大きさから計算した密度。$\rho = nA/(V_C N_A)$。$n$ は単位胞あたりの原子数、$A$ は原子量、$V_C$ は単位胞の体積、$N_A$ はアボガドロ数。
+    sec: {ch03: ["3-5"]}
+    rel: [unitcell, mole]
+  polymorph:
+    name: 同素変態
+    aliases: [同素変態, 多形]
+    en: allotropy (polymorphism)
+    kind: A
+    group: struct
+    def: >-
+      同じ物質が、温度や圧力によって2種類以上の結晶構造をとること（多形）。元素の単体の場合を特に同素変態という。純鉄は室温で BCC、912 °C 以上で FCC になる。
+    sec: {ch03: ["3-6"]}
+    rel: [crystalstr]
+  latparam:
+    name: 格子定数
+    en: lattice parameters
+    kind: A
+    group: struct
+    def: >-
+      単位胞の形を決める6つの値。3つの辺の長さ $a, b, c$ と、辺どうしの角度 $\alpha, \beta, \gamma$。
+    sec: {ch03: ["3-7"]}
+    rel: [unitcell, crystsys]
+  crystsys:
+    name: 晶系
+    en: crystal system
+    kind: A
+    group: struct
+    def: >-
+      単位胞の形（格子定数の関係）による結晶の分類。立方晶・正方晶・斜方晶・六方晶・菱面体晶・単斜晶・三斜晶の7つがある。
+    sec: {ch03: ["3-7"]}
+    rel: [latparam, crystalstr]
+  pointcoord:
+    name: 点座標
+    aliases: [点座標, 点指数]
+    en: point coordinates (point indices)
+    kind: A
+    group: struct
+    def: >-
+      単位胞の中の位置を、辺の長さ $a, b, c$ の何倍のところにあるかで表した3つの数 $q\ r\ s$。立方体の中心は ½ ½ ½。
+    sec: {ch03: ["3-8"]}
+    rel: [dirindex, miller]
+  dirindex:
+    name: 方向指数
+    aliases: [方向指数, 結晶方位, 方向の族]
+    en: crystallographic direction indices
+    kind: A
+    group: struct
+    def: >-
+      結晶の中の方向（結晶方位）を表す3つの整数 $[uvw]$。終点と始点の座標の差を格子定数で割り、最も小さい整数の組にして求める。等価な方向はまとめて $\langle uvw\rangle$ と書く。
+    sec: {ch03: ["3-9"]}
+    rel: [miller, pointcoord, lineard]
+  miller:
+    name: ミラー指数
+    aliases: [ミラー指数, 面の族]
+    en: Miller indices
+    kind: A
+    group: struct
+    def: >-
+      結晶面の向きを表す3つの整数 $(hkl)$。面と各軸の切片の逆数をとり、最も小さい整数の組にして求める。等価な面はまとめて $\{hkl\}$ と書く。
+    sec: {ch03: ["3-10"]}
+    rel: [dirindex, planard, mbindex]
+  mbindex:
+    name: ミラー・ブラベー指数
+    en: Miller–Bravais indices
+    kind: B
+    group: struct
+    def: >-
+      六方晶で使う、4つの軸にもとづく指数。方向は $[uvtw]$、面は $(hkil)$ と書き、面では $i = -(h+k)$ となる。
+    sec: {ch03: ["3-9", "3-10"]}
+    rel: [miller, dirindex, hcp]
+  lineard:
+    name: 線密度
+    en: linear density
+    kind: A
+    group: struct
+    def: >-
+      ある方向のベクトルの上に中心がある原子の数を、ベクトルの長さで割った値。線密度の等しい方向どうしは等価である。
+    sec: {ch03: ["3-11"]}
+    rel: [planard, dirindex]
+  planard:
+    name: 面密度
+    en: planar density
+    kind: A
+    group: struct
+    def: >-
+      ある面の上に中心がある原子の数を、その面の面積で割った値。面密度の等しい面どうしは等価である。
+    sec: {ch03: ["3-11"]}
+    rel: [lineard, miller, cpplane]
+  cpplane:
+    name: 最密面
+    en: close-packed plane
+    kind: A
+    group: struct
+    def: >-
+      原子が最も密に並んだ面。FCC は最密面を ABCABC… と、HCP は ABAB… と積み重ねた構造である。FCC では $\{111\}$ 面、HCP では $(0001)$ 面。
+    sec: {ch03: ["3-12"]}
+    rel: [fcc, hcp, planard]
+  singlecr:
+    name: 単結晶
+    en: single crystal
+    kind: A
+    group: struct
+    def: >-
+      規則正しい原子の並びが、試料全体にわたって途切れずに続いている結晶。すべての単位胞が同じ向きにそろっている。
+    sec: {ch03: ["3-13"]}
+    rel: [polycr]
+  polycr:
+    name: 多結晶
+    en: polycrystalline
+    kind: A
+    group: struct
+    def: >-
+      向きの違う多数の小さな結晶（結晶粒）の集まりからなる固体。ほとんどの結晶性の固体は多結晶である。
+    sec: {ch03: ["3-13", "3-15"]}
+    rel: [singlecr, grain, grainb]
+  aniso:
+    name: 異方性
+    aliases: [異方性, 等方性]
+    en: anisotropy (isotropy)
+    kind: A
+    group: struct
+    def: >-
+      性質が、測る方向（結晶方位）によって違うこと。方向によらないことを等方性という。結晶粒の向きがばらばらな多結晶は、全体として等方的にふるまう。
+    sec: {ch03: ["3-15"]}
+    rel: [texture, polycr]
+  texture:
+    name: 集合組織
+    en: texture
+    kind: A
+    group: struct
+    def: >-
+      多結晶の結晶粒の向きが、ある方向にそろった状態。圧延などの加工や熱処理でできる。集合組織をもつ材料は、多結晶でも異方性を示す。
+    sec: {ch03: ["3-15"]}
+    rel: [aniso, grain]
+  diffraction:
+    name: 回折
+    en: diffraction
+    kind: A
+    group: struct
+    def: >-
+      規則正しく並んだものに波が当たって散乱されたとき、散乱された波どうしが強め合う現象。並んだものの間隔が、波長と同じくらいのときに起こる。
+    sec: {ch03: ["3-16"]}
+    rel: [xrd, bragg]
+  xrd:
+    name: X線回折
+    en: x-ray diffraction
+    kind: A
+    group: struct
+    def: >-
+      X線を結晶に当て、原子面で回折した X線の角度と強さを測って、結晶構造や面間隔を調べる方法。ピークの位置から単位胞の大きさと形が、強さから原子の配置がわかる。
+    sec: {ch03: ["3-16"]}
+    rel: [bragg, diffraction]
+  bragg:
+    name: ブラッグの法則
+    en: Bragg's law
+    kind: A
+    group: struct
+    def: >-
+      X線の回折が起こる条件 $n\lambda = 2d_{hkl}\sin\theta$。$\lambda$ は X線の波長、$d_{hkl}$ は原子面の間隔、$\theta$ は入射角、$n$ は整数。
+    sec: {ch03: ["3-16"]}
+    rel: [xrd, diffraction, miller]
