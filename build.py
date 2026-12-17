@@ -170,7 +170,7 @@ for C in CHS:
             body, ptxt = render_md(f.read_text(encoding='utf-8')); cls = 'sec'
         else:
             body, ptxt, cls = '<p class="stub">本文は準備中です。</p>', '', 'sec stub'
-        sec_html.append(f'<section id="{c}-{sid}" class="{cls}"><h3><span class="no">教科書 §{html.escape(sec)}</span>{html.escape(title)}</h3>{body}</section>')
+        sec_html.append(f'<section id="{c}-{sid}" class="{cls}"><h3><span class="no">{"教科書 §" + html.escape(sec) if sec[:1].isdigit() else html.escape(sec)}</span>{html.escape(title)}</h3>{body}</section>')
         search_sec.append({'id': f'{c}-{sid}', 'href': f'{c}/{sid}', 'lec': c, 'title': title, 'text': ptxt, 'ready': f.exists()})
     sec_html.append('</div></div>')
     cur_g = None

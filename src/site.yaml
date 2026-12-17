@@ -16,3 +16,6 @@ chapters:
   - {id: ch11, num: 11, title: 金属合金の用途と加工, en: Applications and Processing of Metal Alloys}
 tools:
   DM: {name: "転位の運動ツール", url: "https://shuntokita.github.io/Dislocation_move/"}
+  TO: {name: "侵入型の位置の3D表示", url: "https://shuntokita.github.io/Tetra_Octa/"}
+  DP: {name: "拡散パラメータ実験室", url: "https://shuntokita.github.io/Diffusion_Prams/"}
+  FA: {name: "コラム「ゆらぎが障壁を越える確率」", url: "https://shuntokita.github.io/Fluct-Arrhenius/"}

@@ -10,6 +10,12 @@ groups:
   bond:
     name: 原子間の結合
     color: '#2f9aa0'
+  defect:
+    name: 欠陥
+    color: '#7a5c3e'
+  diff:
+    name: 拡散
+    color: '#4d7c0f'
   frac:
     name: 破壊
     color: '#d2502a'
@@ -869,7 +875,7 @@ terms:
     def: >-
       鋼を炭素や窒素を含む高温の雰囲気にさらし、表面から拡散させて硬い層をつくる処理。炭素を使うものを浸炭、窒素を使うものを窒化という。
       硬い層と圧縮の残留応力によって、疲労寿命が延びる。
-    sec: {ch08: ["8-10"]}
+    sec: {ch05: ["5-4b"], ch08: ["8-10"]}
     rel: [residual, shotpeen]
   thermfat:
     name: 熱疲労
@@ -1305,3 +1311,321 @@ terms:
       X線の回折が起こる条件 $n\lambda = 2d_{hkl}\sin\theta$。$\lambda$ は X線の波長、$d_{hkl}$ は原子面の間隔、$\theta$ は入射角、$n$ は整数。
     sec: {ch03: ["3-16"]}
     rel: [xrd, diffraction, miller]
+  # ---------------------------------------------------------------- 第4章：固体中の欠陥
+  imperfection:
+    name: 格子欠陥
+    aliases: [格子欠陥, 点欠陥, 線欠陥, 面欠陥, 体積欠陥]
+    en: crystalline imperfections (point, linear, interfacial, volume defects)
+    kind: A
+    group: defect
+    def: >-
+      結晶の中の原子の並びの乱れ。広がりの次元によって、点欠陥（空孔・不純物原子など）、線欠陥（転位）、面欠陥（表面・粒界など）、体積欠陥（空洞・き裂など）に分けられる。材料の性質の多くは欠陥に左右される。
+    sec: {ch04: ["4-1"]}
+    rel: [vacancy, dislocation, interfacial]
+  vacancy:
+    name: 空孔
+    en: vacancy
+    kind: A
+    group: defect
+    def: >-
+      本来なら原子があるはずの格子点から、原子が抜けた点欠陥。どの結晶にも必ず存在し、その数は温度とともに指数関数的に増える（$N_v = N\exp(-Q_v/kT)$）。拡散に重要な役割を果たす。
+    sec: {ch04: ["4-2"], ch05: ["5-2"]}
+    rel: [selfint, vacdiff, boltzmann]
+  selfint:
+    name: 自己格子間原子
+    en: self-interstitial
+    kind: A
+    group: defect
+    def: >-
+      結晶をつくっている原子そのものが、格子点の間のすき間に押し込まれた点欠陥。まわりを大きくひずませるので、数はわずかである。
+    sec: {ch04: ["4-2"]}
+    rel: [vacancy]
+  boltzmann:
+    name: ボルツマン定数
+    en: Boltzmann's constant
+    kind: A
+    group: defect
+    def: >-
+      原子1個あたりのエネルギーと温度を結びつける定数 $k$。$1.38\times10^{-23}$ J/(原子・K)、または $8.62\times10^{-5}$ eV/(原子・K)。気体定数 $R$ をアボガドロ数で割った値である。
+    sec: {ch04: ["4-2"]}
+    rel: [vacancy]
+  alloy:
+    name: 合金
+    en: alloy
+    kind: A
+    group: defect
+    def: >-
+      2種類以上の元素を混ぜた金属材料。強さや耐食性などの性質を高めるために、意図的に別の元素を加えてつくる。
+    sec: {ch04: ["4-3a"]}
+    rel: [solidsol, composition]
+  solidsol:
+    name: 固溶体
+    aliases: [固溶体, 溶媒, 溶質]
+    en: solid solution (solvent, solute)
+    kind: A
+    group: defect
+    def: >-
+      別の元素の原子が加わっても、もとの結晶構造がそのまま保たれている固体。最も多く含まれる元素を溶媒、少ない元素を溶質という。置換型と侵入型がある。
+    sec: {ch04: ["4-3a", "4-3b", "4-3c"]}
+    rel: [substsol, intersol, alloy]
+  substsol:
+    name: 置換型固溶体
+    en: substitutional solid solution
+    kind: A
+    group: defect
+    def: >-
+      溶質の原子が、溶媒の原子の代わりに格子点に入った固溶体。溶け込みやすさの目安にヒューム＝ロザリーの規則がある。
+    sec: {ch04: ["4-3a", "4-3b"]}
+    rel: [intersol, humerothery, solidsol]
+  intersol:
+    name: 侵入型固溶体
+    en: interstitial solid solution
+    kind: A
+    group: defect
+    def: >-
+      溶質の原子が、溶媒の原子の間のすき間（格子間位置）に入った固溶体。水素・炭素・窒素・酸素のような小さな原子でできる。鉄の中の炭素が代表例。
+    sec: {ch04: ["4-3a", "4-3c"]}
+    rel: [substsol, intsite, solidsol]
+  humerothery:
+    name: ヒューム＝ロザリーの規則
+    aliases: [ヒューム＝ロザリーの規則, 全率固溶]
+    en: Hume-Rothery rules
+    kind: A
+    group: defect
+    def: >-
+      置換型固溶体で溶質がたくさん溶け込むための目安。原子半径の差が約 ±15% 以内、結晶構造が同じ、電気陰性度が近い、原子価が近い（大きいほうが溶け込みやすい）の4つ。すべてよく満たすと、どんな割合でも溶け合う（全率固溶）ことがある。
+    sec: {ch04: ["4-3b"]}
+    rel: [substsol]
+  intsite:
+    name: 格子間位置
+    aliases: [格子間位置, 四面体位置, 八面体位置]
+    en: interstitial sites (tetrahedral, octahedral)
+    kind: A
+    group: defect
+    def: >-
+      結晶の格子点の間のすき間。まわりを4つの原子に囲まれた四面体位置と、6つの原子に囲まれた八面体位置がある。侵入型の溶質原子が入り、格子間拡散の通り道になる。
+    sec: {ch04: ["4-3c"], ch05: ["5-2"]}
+    rel: [intersol, intdiff]
+  composition:
+    name: 組成
+    aliases: [組成, 質量パーセント, 原子パーセント]
+    en: composition (weight percent, atom percent)
+    kind: A
+    group: defect
+    def: >-
+      合金の成分の割合。質量の割合で表す質量パーセント（wt%）と、原子の数（モル数）の割合で表す原子パーセント（at%）がある。
+    sec: {ch04: ["4-4"]}
+    rel: [alloy]
+  dislocation:
+    name: 転位
+    aliases: [転位, 転位線, 混合転位]
+    en: dislocation
+    kind: A
+    group: defect
+    def: >-
+      原子の並びがずれた線状の欠陥。刃状転位、らせん転位、両方の性質をもつ混合転位がある。金属の塑性変形は、主に転位が動くことで起こる。
+    sec: {ch04: ["4-5"]}
+    rel: [edgedis, screwdis, burgers]
+  edgedis:
+    name: 刃状転位
+    en: edge dislocation
+    kind: A
+    group: defect
+    def: >-
+      結晶の途中で終わる余分な原子面（余剰半面）の端にできる転位。バーガースベクトルは転位線に垂直。
+    sec: {ch04: ["4-5"]}
+    rel: [dislocation, screwdis, burgers]
+  screwdis:
+    name: らせん転位
+    en: screw dislocation
+    kind: A
+    group: defect
+    def: >-
+      せん断によって結晶の一部が原子1つ分ずれ、原子面が転位線のまわりにらせん状の坂をつくる転位。バーガースベクトルは転位線に平行。
+    sec: {ch04: ["4-5"]}
+    rel: [dislocation, edgedis, burgers]
+  burgers:
+    name: バーガースベクトル
+    en: Burgers vector
+    kind: A
+    group: defect
+    def: >-
+      転位のまわりの格子のずれの大きさと向きを表すベクトル $\boldsymbol{b}$。金属では、原子が最も密に並んだ方向を向き、大きさは原子の間隔に等しい。
+    sec: {ch04: ["4-5"]}
+    rel: [dislocation, edgedis, screwdis]
+  interfacial:
+    name: 界面欠陥
+    aliases: [界面欠陥, 異相界面]
+    en: interfacial defects
+    kind: A
+    group: defect
+    def: >-
+      結晶構造や結晶方位の違う領域の境目にできる、2次元の欠陥。表面、結晶粒界、異相界面、双晶境界、積層欠陥などがある。どれも余分なエネルギーをもつ。
+    sec: {ch04: ["4-6a", "4-6b"]}
+    rel: [surfenergy, grainb, twin, stackfault]
+  surfenergy:
+    name: 表面エネルギー
+    aliases: [表面エネルギー, 粒界エネルギー]
+    en: surface energy (grain boundary energy)
+    kind: A
+    group: defect
+    def: >-
+      表面の原子が結合の相手を失っているために生じる、単位面積あたりの余分なエネルギー（J/m²）。粒界にも同じように粒界エネルギーがある。
+    sec: {ch04: ["4-6a"]}
+    rel: [interfacial, grainb]
+  angleboundary:
+    name: 小角粒界
+    aliases: [小角粒界, 大角粒界, 傾角粒界]
+    en: small-angle (and high-angle) grain boundary
+    kind: A
+    group: defect
+    def: >-
+      隣の結晶粒との方位のずれが数度程度と小さい粒界。転位が並んだものとして表せる。ずれの大きいものを大角粒界という。
+    sec: {ch04: ["4-6a"]}
+    rel: [grainb, dislocation]
+  twin:
+    name: 双晶
+    aliases: [双晶, 双晶境界, 変形双晶, 焼なまし双晶]
+    en: twin (twin boundary)
+    kind: A
+    group: defect
+    def: >-
+      境界（双晶境界）をはさんで、原子が鏡に映したような位置にある領域。変形でできる変形双晶（BCC・HCP）と、熱処理でできる焼なまし双晶（FCC）がある。
+    sec: {ch04: ["4-6b"]}
+    rel: [interfacial, grainb]
+  stackfault:
+    name: 積層欠陥
+    en: stacking fault
+    kind: A
+    group: defect
+    def: >-
+      FCC の最密面の ABCABC… という積み重ねの順序が、ある面で乱れた部分。
+    sec: {ch04: ["4-6b"]}
+    rel: [interfacial, cpplane]
+  microscopy:
+    name: 顕微鏡観察
+    aliases: [顕微鏡観察, 光学顕微鏡, エッチング]
+    en: microscopy (optical microscope, etching)
+    kind: A
+    group: defect
+    def: >-
+      ミクロ組織を顕微鏡で調べること。金属は表面で反射した光で観察する。表面を研磨して鏡面にし、薬品で少し溶かす（エッチング）と、結晶粒や粒界が見えるようになる。
+    sec: {ch04: ["4-9"]}
+    rel: [electronmic, microstr]
+  electronmic:
+    name: 電子顕微鏡
+    aliases: [電子顕微鏡, 透過電子顕微鏡, 走査電子顕微鏡, 走査プローブ顕微鏡]
+    en: electron microscope (TEM, SEM)
+    kind: A
+    group: defect
+    def: >-
+      光の代わりに、波長の短い電子線を使う顕微鏡。薄い試料を透過させる透過電子顕微鏡（TEM）では転位などの内部構造を、表面を走査する走査電子顕微鏡（SEM）では表面の凹凸を観察できる。
+    sec: {ch04: ["4-5", "4-9"]}
+    rel: [microscopy]
+  grainsize:
+    name: 結晶粒度
+    aliases: [結晶粒度, 結晶粒度番号, 直線交差法, 平均切片長さ]
+    en: grain size (ASTM grain-size number, intercept method)
+    kind: A
+    group: defect
+    def: >-
+      多結晶の結晶粒の平均的な大きさ。直線が粒界と交わる数から求める平均切片長さや、標準図と比べて決める ASTM の結晶粒度番号 $G$（100倍で1平方インチあたりの粒の数 $n = 2^{G-1}$）で表す。
+    sec: {ch04: ["4-11"]}
+    rel: [grain, microscopy]
+  # ---------------------------------------------------------------- 第5章：拡散
+  diffusion:
+    name: 拡散
+    aliases: [拡散, 拡散対]
+    en: diffusion (diffusion couple)
+    kind: A
+    group: diff
+    def: >-
+      原子の移動によって物質が運ばれる現象。2種類の金属を合わせて高温に保つ拡散対の実験で、原子が混ざり合う様子が確かめられる。
+    sec: {ch05: ["5-1"]}
+    rel: [interdiff, vacdiff, intdiff, fick1]
+  interdiff:
+    name: 相互拡散
+    aliases: [相互拡散, 自己拡散]
+    en: interdiffusion (self-diffusion)
+    kind: A
+    group: diff
+    def: >-
+      異なる種類の原子が、濃度の高いほうから低いほうへ移動して混ざり合う拡散。純金属の中で同じ種類の原子が移動する拡散を自己拡散という。
+    sec: {ch05: ["5-1"]}
+    rel: [diffusion]
+  vacdiff:
+    name: 空孔拡散
+    en: vacancy diffusion
+    kind: A
+    group: diff
+    def: >-
+      原子が隣の空孔の位置へ移ることで進む拡散。自己拡散や置換型の溶質原子の拡散はこの機構で起こり、速さは空孔の数に左右される。
+    sec: {ch05: ["5-2"]}
+    rel: [intdiff, vacancy]
+  intdiff:
+    name: 格子間拡散
+    en: interstitial diffusion
+    kind: A
+    group: diff
+    def: >-
+      格子間位置にいる小さな原子（水素・炭素・窒素・酸素など）が、隣の空いた格子間位置へ移ることで進む拡散。多くの場合、空孔拡散よりずっと速い。
+    sec: {ch05: ["5-2", "5-5a"]}
+    rel: [vacdiff, intsite]
+  flux:
+    name: 拡散流束
+    aliases: [拡散流束, 濃度勾配]
+    en: diffusion flux (concentration gradient)
+    kind: A
+    group: diff
+    def: >-
+      単位面積の面を、単位時間に通り抜ける物質の量 $J$（kg/(m²·s) など）。濃度の位置による変化の割合 $dC/dx$（濃度勾配）が大きいほど大きい。
+    sec: {ch05: ["5-3"]}
+    rel: [fick1, diffcoef]
+  fick1:
+    name: フィックの第1法則
+    aliases: [フィックの第1法則, 定常拡散]
+    en: Fick's first law (steady-state diffusion)
+    kind: A
+    group: diff
+    def: >-
+      拡散流束が濃度勾配に比例するという法則 $J = -D\,dC/dx$。拡散流束が時間によって変わらない定常拡散に使う。
+    sec: {ch05: ["5-3"]}
+    rel: [flux, diffcoef, fick2]
+  fick2:
+    name: フィックの第2法則
+    aliases: [フィックの第2法則, 非定常拡散]
+    en: Fick's second law (nonsteady-state diffusion)
+    kind: A
+    group: diff
+    def: >-
+      濃度が時間とともに変わる非定常拡散を表す式 $\partial C/\partial t = D\,\partial^2 C/\partial x^2$。条件に合わせて解くと、ある時間にどの深さがどの濃度になるかがわかる。
+    sec: {ch05: ["5-4a", "5-4b"]}
+    rel: [fick1, erf, diffcoef]
+  erf:
+    name: 誤差関数
+    en: error function
+    kind: A
+    group: diff
+    def: >-
+      非定常拡散の解に現れる関数 $\operatorname{erf}(z)$。表面の濃度が一定のとき、深さ $x$ の濃度は $x/(2\sqrt{Dt})$ の誤差関数で表される。値は表から読み取る。
+    sec: {ch05: ["5-4b"]}
+    rel: [fick2]
+  diffcoef:
+    name: 拡散係数
+    en: diffusion coefficient
+    kind: A
+    group: diff
+    def: >-
+      拡散の速さを表す値 $D$（m²/s）。拡散する原子と母材の組み合わせ、温度によって決まり、温度とともに $D = D_0\exp(-Q_d/RT)$ に従って急激に大きくなる。
+    sec: {ch05: ["5-3", "5-5a", "5-5b"]}
+    rel: [actenergy, fick1, fick2]
+  actenergy:
+    name: 活性化エネルギー
+    aliases: [活性化エネルギー, 頻度因子]
+    en: activation energy
+    kind: A
+    group: diff
+    def: >-
+      拡散などの現象が起こるために越えなければならない、エネルギーの障壁の高さ $Q_d$（J/mol）。$\ln D$ と $1/T$ のグラフの傾き $-Q_d/R$ から求められる。大きいほど、温度による変化が大きい。
+    sec: {ch05: ["5-5a", "5-5b", "5-col"]}
+    rel: [diffcoef]
